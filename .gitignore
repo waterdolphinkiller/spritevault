@@ -1,0 +1,21 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+*.tmp
+node_modules/
+dist/
+
+# QA hunt output (self-ignored) and test artifacts
+qa-bug-hunt/
+test-results/

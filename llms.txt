@@ -1,0 +1,20 @@
+# SpriteVault
+
+> SpriteVault is a free, open-source web app that splits a sprite sheet into separate transparent PNG images. It finds sprites of any size automatically, removes the background, separates sprites that touch, and exports PNG files, a ZIP, a texture atlas or a CSV list. Everything runs in your browser; images are never uploaded.
+
+SpriteVault is made for indie game developers, pixel artists, sticker and emote makers, and asset-pack sellers who need the separate sprites out of one sprite sheet. It is free (MIT license), needs no account, and is maintained by [waterdolphinkiller](https://github.com/waterdolphinkiller).
+
+- App: https://waterdolphinkiller.github.io/spritevault/
+- Source code: https://github.com/waterdolphinkiller/spritevault
+- Current version: 1.1 (2026-12-02)
+
+## Guides
+
+- [How to Split a Sprite Sheet That Isn't on a Grid](https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html): Why grid slicers chop up sheets where every sprite is a different size, and how to get each sprite out as its own PNG.
+- [AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot](https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html): From one big AI-generated image to clean PNGs and an atlas your engine loads, with the exact code for Phaser and PixiJS.
+- [Remove a White or Black Background from Pixel Art Without Halos](https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html): Why background removal leaves white halos or eats dark outlines, and how to get clean transparent PNGs.
+- [Slice Sprite Sheets Without Uploading Your Art](https://waterdolphinkiller.github.io/spritevault/guides/zero-upload-browser-sprite-slicer.html): What happens to an uploaded image, how browser-only tools avoid it, and how to check any tool in 30 seconds.
+
+## Optional
+
+- [Full reference: features, exports, limits and FAQ](https://waterdolphinkiller.github.io/spritevault/llms-full.txt)

@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Sprite Sheet Slicer: Split Any Sheet into PNGs | SpriteVault</title>
+  <meta name="description" content="Split a sprite sheet into separate transparent PNGs in seconds, even irregular or AI-generated sheets on white or black. Free, open source, runs in your browser.">
+  <meta name="keywords" content="sprite sheet slicer, sprite sheet splitter, split sprite sheet into individual images, sprite sheet cutter online, separate sprites from sprite sheet, remove background from sprite sheet, ai sprite sheet to png, texture atlas generator, phaser atlas json, pixel art tools">
+  <meta name="author" content="waterdolphinkiller">
+  <meta name="theme-color" content="#F6F3EC">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/spritevault/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpriteVault">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/spritevault/">
+  <meta property="og:title" content="SpriteVault: split any sprite sheet into clean PNGs">
+  <meta property="og:description" content="Drop in a sheet, hand-drawn or AI-generated, on a transparent, white or black background, and get every sprite back as its own transparent PNG. Free, open source, nothing uploaded.">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SpriteVault splitting a sheet of 70 pixel-art animals into separate transparent sprites">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpriteVault: split any sprite sheet into clean PNGs">
+  <meta name="twitter:description" content="Free, open-source sprite sheet slicer that runs in your browser. Irregular sheets, AI sheets, white or black backgrounds. Nothing uploaded.">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <meta name="twitter:image:alt" content="SpriteVault splitting a sheet of 70 pixel-art animals into separate transparent sprites">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='14' y='14' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3Crect x='34' y='14' width='16' height='16' rx='2' fill='%23C83E2B'/%3E%3Crect x='14' y='34' width='16' height='16' rx='2' fill='%23C83E2B' opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3C/svg%3E">
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS with Warm Obsidian & Vermilion Seal Palette Override (Eliminates Generic Blue-Slate AI Look) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            slate: {
+              50: '#FAF8F3',
+              100: '#F2EDE4',
+              200: '#E3DDD0',
+              300: '#C8C0B2',
+              400: '#9A9284',
+              500: '#736C61',
+              600: '#544F46',
+              700: '#35322C',
+              800: '#24221E',
+              900: '#191815',
+              950: '#11100E',
+            },
+            rose: {
+              300: '#F29A8B',
+              400: '#E26A57',
+              500: '#D44B37',
+              600: '#C83E2B',
+              700: '#A63020',
+            },
+            amber: {
+              200: '#F3DBA4',
+              400: '#D9A441',
+              500: '#C48E29',
+            },
+            indigo: {
+              300: '#9AB9D6',
+              400: '#6D98C2',
+              500: '#4978A8',
+              600: '#2F5A87',
+            },
+            emerald: {
+              400: '#4EA889',
+              500: '#2E7D63',
+              600: '#1F5C4A',
+              700: '#194A3B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Structured data: WebSite, Person, WebPage, WebApplication, HowTo and FAQPage (FAQ text matches the visible FAQ) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#website",
+        "url": "https://waterdolphinkiller.github.io/spritevault/",
+        "name": "SpriteVault",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#author",
+        "name": "waterdolphinkiller",
+        "url": "https://github.com/waterdolphinkiller",
+        "sameAs": [
+          "https://github.com/waterdolphinkiller"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#webpage",
+        "url": "https://waterdolphinkiller.github.io/spritevault/",
+        "name": "Free Sprite Sheet Slicer: Split Any Sheet into PNGs | SpriteVault",
+        "description": "Split a sprite sheet into separate transparent PNGs in seconds, even irregular or AI-generated sheets on white or black. Free, open source, runs in your browser.",
+        "inLanguage": "en-US",
+        "isPartOf": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#website"
+        },
+        "about": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#app"
+        },
+        "mainEntity": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#app"
+        },
+        "dateModified": "2026-12-02",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#app",
+        "name": "SpriteVault",
+        "alternateName": "SpriteVault Sprite Sheet Slicer",
+        "url": "https://waterdolphinkiller.github.io/spritevault/",
+        "description": "SpriteVault is a free, open-source web app that splits a sprite sheet into separate transparent PNG images. It finds sprites of any size automatically, removes the background, separates sprites that touch, and exports PNG files, a ZIP, a texture atlas or a CSV list. Everything runs in your browser; images are never uploaded.",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Sprite sheet slicer",
+        "operatingSystem": "Any operating system with a current web browser",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "softwareVersion": "1.1.0",
+        "dateModified": "2026-12-02",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/waterdolphinkiller/spritevault",
+        "image": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+        "screenshot": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+        "author": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#author"
+        },
+        "featureList": [
+          "Automatic slicing of irregular, non-grid sprite sheets",
+          "Background detection for transparent, white, black and solid-color sheets, including gradient and noisy backgrounds",
+          "Clean anti-aliased edges without white halos; dark outlines kept on black backgrounds",
+          "Smart Split and a freehand Curve Knife for sprites that touch",
+          "Merge, move, resize and re-cut sprite boxes by hand, with 25-step undo",
+          "Batch rename with templates such as {category}_{index}",
+          "ZIP export of transparent PNGs with category folders, metadata.json and catalog.html",
+          "Texture atlas export: atlas.png plus TexturePacker JSON (Hash) for Phaser and PixiJS",
+          "CSV manifest export and project backup/restore",
+          "Runs entirely in the browser; images are never uploaded"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#howto",
+        "name": "How to split a sprite sheet into separate PNGs",
+        "description": "Split any sprite sheet into separate transparent PNGs in your browser, no grid needed.",
+        "totalTime": "PT2M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "SpriteVault (free, runs in your web browser)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Add your sprite sheet",
+            "text": "Drop a PNG, JPG or WebP sheet onto the page, click Upload Images, or paste it with Ctrl+V. You can add several sheets at once."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Check the automatic result",
+            "text": "SpriteVault detects the background and draws a box around every sprite. Leave Background Detection on Auto Detect unless it picked the wrong color."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Fix sprites that touch or fell apart",
+            "text": "Select a merged sprite and click Smart Split, or press C and draw a line with the Curve Knife. Select pieces that belong together and press M to merge them."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export",
+            "text": "Open Batch Export and choose Export ZIP for separate transparent PNGs, Download Atlas for atlas.png plus JSON, or Export CSV Manifest for a list of every sprite."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I split a sprite sheet into separate PNG files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open SpriteVault and drop your sheet onto the page, click Upload Images, or paste it with Ctrl+V. It finds every sprite automatically, with no grid to set up. Then open Batch Export and click Export ZIP: each sprite downloads as its own transparent PNG, sorted into folders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it slice a sprite sheet that isn't on a grid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, that's what it's built for. Instead of cutting rows and columns, SpriteVault looks at the pixels and treats each group of connected pixels as one sprite. A tall tree and a tiny coin on the same sheet each get their own tight box, and small detached details like sparkles stay with the sprite they belong to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with AI-generated sprite sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Sheets from AI image generators often have sprites of every size and a background that is white, black or slightly uneven, with JPEG noise. Auto Detect finds the background color, and Follow Gradient / Noisy Backgrounds (on by default) handles uneven backgrounds. The demo on this page, 70 pixel-art animals on a black background, slices into exactly 70 sprites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove a white or black background from a sprite sheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually you don't have to do anything. Auto Detect samples the edges of the sheet to find the background color, and every sprite is cut out along its own outline, so exported PNGs are transparent around the sprite. On white backgrounds, Clean Anti-Aliased Edges removes the light fringe; on black backgrounds, dark outlines and shading are kept. If the wrong color is picked, choose White / Light or click the background with the Eyedropper."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I separate sprites that touch each other?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the merged sprite and click Smart Split. It cuts thin links such as strings and necks and keeps each part whole. You can also press C and draw a line through the gap with the Curve Knife, lower Merge Distance to 0 px, or set Smart Bridge Decouple to Decouple Thin Bridges to do it for the whole sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my artwork uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Slicing, background removal and every export run in your browser on your own computer, and your images are never sent to a server. The page loads its code and fonts from the web like any site, but you can open your browser's Network tab while you work and see that no image data goes out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export a texture atlas for Phaser, PixiJS, Unity or Godot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for Phaser and PixiJS: Download Atlas (PNG + JSON) gives you atlas.png plus a JSON file in TexturePacker's JSON (Hash) format, which both load directly. Unity and Godot don't read that JSON out of the box, so for them the simplest path is Export ZIP: drag the folder of separate PNGs into your project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What image formats can I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any image your browser can open, including PNG (with or without transparency), JPG and WebP. You can load several sheets at once; each sheet's background is handled separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save my work and finish later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In Batch Export, Project Backup saves one .json file with the image, every sprite box, names, categories and your settings. Restore it later, even in another browser, to pick up where you left off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SpriteVault free for commercial projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is free and open source under the MIT license, with no account, no watermark and no export limit. SpriteVault claims no rights to your images; everything you export is yours."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden">
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- ==================== EDITORIAL TOP NAVIGATION (ARCHIVAL PAPER) ==================== -->
+  <nav aria-label="Primary" class="sticky top-0 z-40 bg-[#F6F3EC]/92 backdrop-blur-md border-b border-[#141311]/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center space-x-3 group">
+        <span class="w-7 h-7 rounded-md bg-[#141311] flex items-center justify-center shadow-sm">
+          <span class="grid grid-cols-2 gap-0.5 w-3.5 h-3.5">
+            <span class="bg-[#F6F3EC] rounded-[1px]"></span>
+            <span class="bg-[#C83E2B] rounded-[1px]"></span>
+            <span class="bg-[#C83E2B]/50 rounded-[1px]"></span>
+            <span class="bg-[#F6F3EC] rounded-[1px]"></span>
+          </span>
+        </span>
+        <span class="font-editorial text-2xl text-[#141311] leading-none">SpriteVault</span>
+        <span class="hidden sm:inline-block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5A564E] border-l border-[#141311]/15 pl-3">Sprite Sheet Slicer</span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8 text-xs font-medium text-[#5A564E]">
+        <a href="#appWorkspace" class="hover:text-[#141311] transition">Slicer</a>
+        <a href="#editorial-story" class="hover:text-[#141311] transition">Story</a>
+        <a href="#compare-heading" class="hover:text-[#141311] transition">Comparison</a>
+        <a href="#guides-heading" class="hover:text-[#141311] transition">Guides</a>
+        <a href="#faq-heading" class="hover:text-[#141311] transition">FAQ</a>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <a href="https://github.com/waterdolphinkiller/spritevault" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center text-xs font-medium text-[#5A564E] hover:text-[#141311] transition">
+          GitHub ↗
+        </a>
+        <a href="#appWorkspace" class="silk-btn inline-flex items-center px-4 py-2 rounded-full bg-[#141311] hover:bg-[#C83E2B] text-[#FAF8F3] text-xs font-medium tracking-wide">
+          Open the slicer ↓
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- ==================== MONUMENTAL EDITORIAL HERO + REAL-SPRITE ARCHIVAL LIGHT-TABLE ==================== -->
+  <section id="top" class="bg-archival-grid border-b border-[#141311]/12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-10 lg:pb-16 space-y-8">
+
+      <!-- Swiss Exhibition Micro-Folio Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#141311]/10 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#5A564E]">
+        <span>Free sprite sheet slicer</span>
+        <span class="hidden sm:inline text-[#1F5C4A]">● Runs in your browser · Nothing uploaded</span>
+        <span>MIT open source · v1.1</span>
+      </div>
+
+      <!-- Centered Monumental Editorial Typography -->
+      <div class="text-center max-w-4xl mx-auto space-y-5 pt-1">
+        <h1 id="hero-headline" class="font-editorial text-5xl sm:text-7xl lg:text-[84px] text-[#141311] leading-[0.93] tracking-[-0.03em]">
+          Split any sprite sheet <em class="italic text-[#C83E2B]">into clean PNGs.</em>
+        </h1>
+        <p id="hero-lead" class="text-sm sm:text-base lg:text-lg text-[#5A564E] leading-relaxed max-w-2xl mx-auto">
+          SpriteVault is a free sprite sheet slicer that runs in your browser. Drop in any sheet, hand-drawn or AI-generated, on a transparent, white or black background, and get every sprite back as its own transparent PNG. Nothing is uploaded.
+        </p>
+
+        <!-- Clean Tactile CTA Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#appWorkspace" class="silk-btn inline-flex items-center space-x-2.5 px-7 py-3 rounded-full bg-[#141311] hover:bg-[#C83E2B] text-[#FAF8F3] text-sm font-medium shadow-sm">
+            <span>Open the slicer</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button id="btnHeroUpload" type="button" class="silk-btn inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-[#FAF8F3] hover:bg-[#EDE8DC] text-[#141311] border border-[#141311]/25 text-sm font-medium">
+            <span>Upload your sheet</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#5A564E]">PNG · JPG · WebP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Width Architectural Light-Table Stage (Real High-Res Sprite Sheet + 2.2x Leica Optical Loupe) -->
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-[#FAF8F3] border border-[#141311]/18 rounded-2xl overflow-hidden shadow-[0_32px_80px_-36px_rgba(20,19,17,0.34)]">
+
+          <!-- Top Architectural Instrument Strip -->
+          <div class="px-4 sm:px-5 h-11 bg-[#F0EBE0]/80 border-b border-[#141311]/12 flex items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#C83E2B]"></span>
+              <span class="font-mono-tech text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#141311]">Live demo · 70 animals</span>
+              <span class="hidden md:inline text-[#141311]/20">|</span>
+              <span id="heroModeCaption" class="hidden md:inline text-xs text-[#5A564E]">Hover over the sheet to zoom in. Every box is one sprite, found automatically.</span>
+            </div>
+            <span id="heroCoordReadout" class="font-mono-tech text-[10px] sm:text-[11px] text-[#5A564E] flex-shrink-0">HOVER TO ZOOM</span>
+          </div>
+
+          <!-- Widescreen High-DPI Interactive Canvas -->
+          <div class="relative w-full h-[360px] sm:h-[430px] lg:h-[490px] bg-[#FAF7F0]">
+            <canvas id="heroShowcaseCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Bottom Architectural Mode Bar + Live Telemetry -->
+          <div class="px-4 sm:px-5 py-3 bg-[#F0EBE0]/75 border-t border-[#141311]/12 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="group" aria-label="Interactive showcase modes">
+              <button type="button" data-hero-mode="contour" aria-pressed="true" class="hero-mode-pill is-active px-3.5 py-2 rounded-full border border-[#141311]/18 bg-[#FAF8F3] text-[11px] font-mono-tech font-medium text-[#141311] whitespace-nowrap">
+                01 · Auto-detect
+              </button>
+              <button type="button" data-hero-mode="knife" aria-pressed="false" class="hero-mode-pill px-3.5 py-2 rounded-full border border-[#141311]/18 bg-[#FAF8F3] text-[11px] font-mono-tech font-medium text-[#141311] whitespace-nowrap">
+                02 · Curve Knife
+              </button>
+              <button type="button" data-hero-mode="bgstrip" aria-pressed="false" class="hero-mode-pill px-3.5 py-2 rounded-full border border-[#141311]/18 bg-[#FAF8F3] text-[11px] font-mono-tech font-medium text-[#141311] whitespace-nowrap">
+                03 · Remove BG
+              </button>
+              <button type="button" data-hero-mode="atlas" aria-pressed="false" class="hero-mode-pill px-3.5 py-2 rounded-full border border-[#141311]/18 bg-[#FAF8F3] text-[11px] font-mono-tech font-medium text-[#141311] whitespace-nowrap">
+                04 · Pack atlas
+              </button>
+            </div>
+            <div id="heroJsonTelemetry" class="font-mono-tech text-[10px] sm:text-[11px] text-[#5A564E] truncate lg:text-right">
+              2.2× ZOOM · EACH SPRITE CUT ALONG ITS OWN OUTLINE
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EMBEDDED OBSIDIAN DARKROOM STUDIO WORKSPACE ==================== -->
+  <section aria-label="SpriteVault Interactive Slicing Studio" class="bg-[#11100E] border-b border-[#141311]/15">
+    <div id="appWorkspace" class="h-screen w-full flex flex-col overflow-hidden select-none bg-slate-950 text-slate-100">
+
+
+  <!-- TOP HEADER NAVBAR -->
+  <header class="h-14 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 flex-shrink-0 z-30">
+    <!-- Brand -->
+    <div class="flex items-center space-x-3">
+      <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center shadow-lg shadow-rose-500/20">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <div class="font-bold text-sm tracking-tight text-slate-100 flex items-center space-x-2"><span class="font-serif text-lg tracking-normal font-normal">SpriteVault</span><span class="text-rose-400 font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/25">v1.1</span></div>
+          <span class="text-xs text-slate-400 hidden sm:inline">· Sprite sheet slicer</span>
+        </div>
+        <p id="headerStatusText" class="text-[11px] text-slate-400 truncate max-w-[280px]">Loading demo sheet…</p>
+      </div>
+    </div>
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="flex items-center space-x-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+      <button id="tabBtnEditor" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center space-x-1.5 bg-rose-600 text-white shadow-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L11 11m-7 7l2.879-2.879a3 3 0 114.242 4.242L8 18"></path></svg>
+        <span>Slice Studio</span>
+        <span id="tabBadgeEditor" class="ml-1 text-[10px] bg-black/30 px-1.5 py-0.2 rounded-full font-bold">48</span>
+      </button>
+      <button id="tabBtnGallery" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+        <span>Asset Gallery</span>
+        <span id="tabBadgeGallery" class="ml-1 text-[10px] bg-slate-800 px-1.5 py-0.2 rounded-full font-bold text-slate-300">48</span>
+      </button>
+      <button id="tabBtnExport" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <span>Batch Export</span>
+        <span id="tabBadgeExport" class="tab-badge px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300">0</span>
+      </button>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="flex items-center space-x-2">
+      <!-- Quick Search / Command Palette Trigger -->
+      <button id="btnOpenQuickSearch" type="button" class="hidden lg:inline-flex items-center space-x-2 px-2.5 h-8 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/90 text-slate-400 hover:text-white text-xs transition" title="Quick search tools &amp; sprites (Ctrl+K)">
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <span>Quick Find</span>
+        <kbd class="text-[10px] font-mono bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">Ctrl+K</kbd>
+      </button>
+      <!-- Upload Button & Hidden Input (Supports selecting multiple images like 2~5 images) -->
+      <button id="btnUpload" type="button" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 transition flex items-center space-x-1.5 shadow-sm active:scale-95" title="Upload one or multiple sprite sheets (PNG, JPG, WebP, SVG)">
+        <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+        <span>Upload Images (Multi)</span>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+
+      <!-- Quick ZIP Export -->
+      <button id="btnQuickZip" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-md shadow-rose-500/20 transition flex items-center space-x-1.5 active:scale-95">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        <span>Export ZIP</span>
+      </button>
+
+      <!-- Help Button -->
+      <a href="#editorial-story" class="hidden md:inline-flex items-center px-2.5 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-medium transition" title="Read the story, workflows &amp; FAQ">Story &amp; Guides</a>
+      <button id="btnHelp" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center justify-center transition" title="Keyboard shortcuts &amp; quick guide">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <div class="flex-1 relative overflow-hidden flex">
+
+    <!-- ==================== VIEW 1: SLICE EDITOR ==================== -->
+    <div id="viewEditor" class="w-full h-full flex flex-row">
+
+      <!-- LEFT SIDEBAR: Tools-First & Collapsible Detection Panel -->
+      <aside id="leftSidebar" class="w-72 bg-slate-900 border-r border-slate-800 flex flex-col flex-shrink-0 z-20 overflow-y-auto transition-all">
+        <!-- 1. Quick Upload -->
+        <div class="p-3.5 border-b border-slate-800">
+          <!-- Quick Upload Card in Sidebar -->
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-300 font-medium truncate max-w-[140px]" id="sidebarImageNameLabel">Demo Sprite Sheet</span>
+              <button id="btnSidebarUpload" type="button" class="text-[11px] text-rose-400 hover:text-rose-300 font-medium px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 transition">
+                + New Image
+              </button>
+            </div>
+            <div class="text-[10px] text-slate-400 flex items-center justify-between font-mono">
+              <span id="sidebarDimLabel">1672 × 941</span>
+              <span>Drag &amp; Drop / Ctrl+V</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. High-Frequency Canvas Tools & Quick Actions (Zero-Scroll Priority) -->
+        <!-- Canvas Editing Tools -->
+        <div class="p-3.5 border-b border-slate-800 space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Canvas Tools</span>
+          
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <!-- Select Tool -->
+            <button id="toolSelect" class="tool-btn py-2 px-2 rounded-lg bg-rose-600 text-white font-medium flex items-center space-x-1.5 justify-center border border-rose-500/50 shadow-sm" title="Select, move, or resize sprites (V)">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+              <span>Select / Move (V)</span>
+            </button>
+            <!-- Knife / Cut Tool -->
+            <button id="toolKnife" class="tool-btn py-2 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center space-x-1.5 justify-center" title="Draw a curve through gaps to split touching sprites (C)">
+              <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.757 7.757m0 0l2.828-2.828a3 3 0 014.243 4.243L15 12"></path></svg>
+              <span>✂️ Curve Knife (C)</span>
+            </button>
+            <!-- Pan Tool -->
+            <button id="toolPan" class="tool-btn py-2 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center space-x-1.5 justify-center" title="Pan around the canvas (H or Space)">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"></path></svg>
+              <span>Pan Canvas (H)</span>
+            </button>
+            <!-- Magic Brush Tool (Replaces Square Box Selection) -->
+            <button id="toolDraw" class="tool-btn py-2 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 flex items-center space-x-1.5 justify-center" title="Paint over a sprite to extract it cleanly (B)">
+              <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+              <span>🪄 Magic Brush (B)</span>
+            </button>
+          </div>
+
+          <!-- Magic Brush Size Selector (Small / Medium / Large) -->
+          <div id="magicBrushOptionsPanel" class="hidden p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 space-y-2 transition-all">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-indigo-200 font-medium flex items-center space-x-1">
+                <span>🪄 Magic Brush Size</span>
+              </span>
+              <span id="magicBrushRadiusLabel" class="font-mono text-[10px] text-indigo-300 bg-indigo-500/20 px-1.5 py-0.5 rounded border border-indigo-500/30">Medium (22px)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <button id="btnBrushSizeSm" type="button" class="brush-size-btn py-1.5 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center space-x-1.5 transition" title="Small brush (10px)">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 inline-block"></span>
+                <span>S</span>
+              </button>
+              <button id="btnBrushSizeMd" type="button" class="brush-size-btn py-1.5 px-2 rounded-lg bg-indigo-600 text-white font-medium border border-indigo-400/50 shadow-sm flex items-center justify-center space-x-1.5 transition" title="Medium brush (22px)">
+                <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+                <span>M</span>
+              </button>
+              <button id="btnBrushSizeLg" type="button" class="brush-size-btn py-1.5 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center space-x-1.5 transition" title="Large brush (42px)">
+                <span class="w-3.5 h-3.5 rounded-full bg-indigo-400 inline-block"></span>
+                <span>L</span>
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-relaxed">💡 Paint over a sprite and release to snap tightly to its foreground pixels.</p>
+          </div>
+
+          <!-- Selection Operations -->
+          <div class="pt-2 border-t border-slate-800 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between text-slate-400">
+              <span class="text-[11px]">Quick Actions</span>
+              <span id="selectedCountBadge" class="text-[10px] text-slate-400">None selected</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-1.5">
+              <!-- Smart Split Button -->
+              <button id="btnAutoSplit" class="py-1.5 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 flex items-center justify-center space-x-1 text-[11px] col-span-2 font-medium disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition" disabled title="Splits the selected sprite where its parts are joined only by thin threads (lanterns hanging from a picture on strings, cords, thin bridges): each part becomes its own sprite and keeps its own strings. Falls back to the narrowest neck.">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.757 7.757m0 0l2.828-2.828a3 3 0 014.243 4.243L15 12"></path></svg>
+                <span>✂️ Smart Split (Thin Links &amp; Necks)</span>
+              </button>
+              <button id="btnMergeBoxes" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center space-x-1 text-[11px] disabled:opacity-40 disabled:cursor-not-allowed" disabled title="Merge selected sprites into one (M)">
+                <span>🔗 Merge Selected (M)</span>
+              </button>
+              <button id="btnAutoStitchWorkbench" class="py-1.5 px-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center space-x-1 text-[11px]" title="Auto-stitch broken fragments into complete sprites">
+                <span>⚡ Auto-Stitch Broken</span>
+              </button>
+              <button id="btnSnapBox" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center space-x-1 text-[11px] col-span-2 disabled:opacity-40 disabled:cursor-not-allowed" disabled title="Snap bounding box tightly to foreground pixels">
+                <span>🧲 Snap to Content</span>
+              </button>
+              <button id="btnUndoAction" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center space-x-1 text-[11px] disabled:opacity-40 disabled:cursor-not-allowed" disabled title="Undo last action (Ctrl+Z)">
+                <span>↩️ Undo</span>
+              </button>
+              <button id="btnRedoAction" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center space-x-1 text-[11px] disabled:opacity-40 disabled:cursor-not-allowed" disabled title="Redo undone action (Ctrl+Y / Ctrl+Shift+Z)">
+                <span>↪️ Redo</span>
+              </button>
+              <button id="btnDeleteBoxes" class="py-1.5 px-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center space-x-1 text-[11px] col-span-2 disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                <span>🗑️ Delete Selected (Del)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Background Mode & Quick Re-Slice -->
+        <div class="p-3.5 border-b border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Auto-Slice Settings</span>
+            <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">Smart Edge</span>
+          </div>
+          <!-- Background Mode Selector -->
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-medium text-slate-300">Background Detection</label>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <button id="bgModeAuto" class="bg-mode-btn py-1.5 px-2 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 font-medium flex items-center justify-center space-x-1 text-center">
+                <span>⚡ Auto Detect</span>
+              </button>
+              <button id="bgModeAlpha" class="bg-mode-btn py-1.5 px-2 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center space-x-1 text-center">
+                <span>🏁 Alpha Channel</span>
+              </button>
+              <button id="bgModeWhite" class="bg-mode-btn py-1.5 px-2 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center space-x-1 text-center">
+                <span>⚪ White / Light</span>
+              </button>
+              <button id="bgModeCustom" class="bg-mode-btn py-1.5 px-2 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center space-x-1 text-center">
+                <span>🎨 Eyedropper</span>
+              </button>
+            </div>
+            <!-- Custom Color Picker (Hidden unless Custom mode selected) -->
+            <div id="customColorPickerRow" class="hidden items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-400">Pick Color:</span>
+              <div class="flex items-center space-x-2">
+                <input type="color" id="inputCustomBgColor" value="#ffffff" class="w-6 h-6 rounded cursor-pointer border border-slate-700 bg-transparent">
+                <span id="labelCustomBgHex" class="text-xs font-mono text-slate-300">#ffffff</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-1.5 space-y-1.5">
+            <!-- Re-Detect Button -->
+          <button id="btnAutoDetect" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-medium text-xs shadow-lg shadow-rose-500/20 transition flex items-center justify-center space-x-2 active:scale-98">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span>⚡ Re-Slice Sprite Sheet</span>
+          </button>
+          <button id="btnReclassify" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs transition">🏷️ Auto-Categorize All Sprites</button>
+          </div>
+        </div>
+
+        <!-- 4. Collapsible Advanced Detection Sliders -->
+        <details class="border-b border-slate-800 group">
+          <summary class="px-3.5 py-2.5 cursor-pointer select-none flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800/50 transition list-none">
+            <span>⚙️ Advanced Slice Sliders</span>
+            <span class="text-slate-500 text-xs transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 space-y-3.5 bg-slate-950/40">
+            <!-- Threshold Slider -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Color tolerance separating foreground sprites from background">Sensitivity (Tolerance)</span>
+              <span id="valThreshold" class="font-mono text-rose-400 text-[11px] bg-slate-800 px-1.5 py-0.5 rounded">25</span>
+            </div>
+            <input type="range" id="sliderThreshold" min="5" max="120" value="25" class="w-full accent-rose-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>Strict (Low)</span>
+              <span>Loose (Remove BG)</span>
+            </div>
+          </div>
+
+          <!-- Merge Distance (Dilation) Slider -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Bridges tiny pixel gaps. Lower to 0–1px if neighboring sprites merge.">Merge Distance</span>
+              <span id="valDilation" class="font-mono text-amber-400 text-[11px] bg-slate-800 px-1.5 py-0.5 rounded">2 px</span>
+            </div>
+            <input type="range" id="sliderDilation" min="0" max="15" value="2" class="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span class="text-emerald-400 font-medium">0px Strict Split</span>
+              <span>Tight Cluster</span>
+            </div>
+          </div>
+
+          <!-- Smart Decoupling (Break Narrow Bridges / Tassels) -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Automatically severs thin strings, tassels, or 1–2px bridges connecting sprites.">Smart Bridge Decouple</span>
+              <span class="font-mono text-indigo-400 text-[10px] bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded">Anti-Tear</span>
+            </div>
+            <select id="selectDecouple" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-1.5 px-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500 cursor-pointer">
+              <option value="off" selected>🛡️ Preserve Whole Shapes (Recommended for props &amp; vehicles)</option>
+              <option value="auto">⚡ Decouple Thin Bridges (For hanging strings &amp; tassels)</option>
+            </select>
+          </div>
+
+          <!-- Satellite merge -->
+          <div>
+            <label class="flex items-center space-x-2 text-xs cursor-pointer text-slate-300 hover:text-white">
+              <input type="checkbox" id="checkMergeSat" checked class="w-4 h-4 rounded text-rose-500 focus:ring-0 bg-slate-800 border-slate-700">
+              <span class="text-[11px]" title="Reattaches detached sparkles, dots, or floating details to the nearest sprite.">Merge Satellite Details (Sparkles / Dots)</span>
+            </label>
+            <div id="detectedBgInfo" class="text-[10px] text-slate-500 mt-1 pl-6"></div>
+          </div>
+
+          <!-- Enclosed background areas (eyes vs. rings) -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Background-colored areas fully enclosed by a sprite: small ones are usually eyes or highlights, large ones are holes such as rings, windows or gaps between limbs.">Enclosed Background</span>
+            </div>
+            <select id="selectHoleMode" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-1.5 px-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500 cursor-pointer">
+              <option value="auto" selected>Auto: keep small (eyes), clear large (rings, gaps)</option>
+              <option value="keep">Keep all as part of the sprite</option>
+              <option value="clear">Make all transparent</option>
+            </select>
+          </div>
+
+          <!-- Edge cleanup & adaptive background -->
+          <div class="space-y-1.5">
+            <label class="flex items-center space-x-2 text-xs cursor-pointer text-slate-300 hover:text-white">
+              <input type="checkbox" id="checkEdgeCleanup" checked class="w-4 h-4 rounded text-rose-500 focus:ring-0 bg-slate-800 border-slate-700">
+              <span class="text-[11px]" title="Anti-aliased edges on a colored background are a blend of sprite and background. This makes them semi-transparent and removes the background color, so there is no white fringe.">Clean Anti-Aliased Edges (No White Fringe)</span>
+            </label>
+            <label class="flex items-center space-x-2 text-xs cursor-pointer text-slate-300 hover:text-white">
+              <input type="checkbox" id="checkAdaptiveBg" checked class="w-4 h-4 rounded text-rose-500 focus:ring-0 bg-slate-800 border-slate-700">
+              <span class="text-[11px]" title="Follows backgrounds that are not one flat color: gradients, vignettes, JPEG noise and AI-generated off-white backgrounds.">Follow Gradient / Noisy Backgrounds</span>
+            </label>
+          </div>
+
+          <!-- Min Size Filter Slider -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Ignores specks smaller than this (longest side). Auto picks it from the sheet's typical sprite size, so 16x16 pixel art is kept.">Min Size Filter</span>
+              <span class="flex items-center space-x-1.5">
+                <label class="flex items-center space-x-1 text-[10px] text-slate-400 cursor-pointer"><input type="checkbox" id="checkMinSizeAuto" checked class="w-3 h-3 rounded bg-slate-800 border-slate-700"><span>Auto</span></label>
+                <span id="valMinSize" class="font-mono text-indigo-400 text-[11px] bg-slate-800 px-1.5 py-0.5 rounded">Auto</span>
+              </span>
+            </div>
+            <input type="range" id="sliderMinSize" min="2" max="64" value="18" class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>Keep Tiny</span>
+              <span>Large Only</span>
+            </div>
+          </div>
+
+          <!-- Padding Slider -->
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300" title="Transparent margin added around every exported PNG.">Edge Padding</span>
+              <span id="valPadding" class="font-mono text-slate-300 text-[11px] bg-slate-800 px-1.5 py-0.5 rounded">2 px</span>
+            </div>
+            <input type="range" id="sliderPadding" min="0" max="12" value="2" class="w-full accent-slate-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+          </div>
+
+          <!-- Remove White Background Checkbox -->
+          <div class="pt-1">
+            <label class="flex items-center space-x-2 text-xs cursor-pointer text-slate-300 hover:text-white" title="Only used when Pixel Mask Isolation is off. With isolation on (the default), every exported PNG is already transparent around the sprite.">
+              <input type="checkbox" id="checkRemoveBg" class="w-4 h-4 rounded text-rose-500 focus:ring-0 bg-slate-800 border-slate-700">
+              <span class="text-[11px]">Make White Transparent in Plain Box Crops</span>
+            </label>
+          </div>
+          </div>
+        </details>
+
+        <!-- 5. Collapsible Contour & Display Options -->
+        <details class="group">
+          <summary class="px-3.5 py-2.5 cursor-pointer select-none flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800/50 transition list-none">
+            <span>✨ Contour &amp; Display</span>
+            <span class="text-slate-500 text-xs transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div class="px-3.5 pb-4 pt-2 space-y-2.5 bg-slate-950/40">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Contour &amp; Mask Mode</span>
+              <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20">Irregular Cut</span>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-1 text-[11px]">
+              <button id="btnContourModeContour" class="contour-mode-btn py-1.5 px-1 rounded-lg bg-rose-600 text-white font-medium flex items-center justify-center space-x-1 text-center shadow-sm" title="Show true pixel contours">
+                <span>✨ True Contour</span>
+              </button>
+              <button id="btnContourModeBox" class="contour-mode-btn py-1.5 px-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center space-x-1 text-center" title="Show bounding boxes only">
+                <span>🔲 Box Only</span>
+              </button>
+              <button id="btnContourModeBoth" class="contour-mode-btn py-1.5 px-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-slate-200 flex items-center justify-center space-x-1 text-center" title="Show both contours and bounding boxes">
+                <span>🌟 Both</span>
+              </button>
+            </div>
+
+            <label class="flex items-center justify-between cursor-pointer text-slate-300 hover:text-white pt-1" title="Extract only pixels inside this sprite contour so neighboring sprites never bleed in">
+              <span class="text-[11px] flex items-center space-x-1">
+                <span>🛡️ Pixel Mask Isolation</span>
+                <span class="text-[10px] text-emerald-400 font-mono">(No Neighbor Pixels)</span>
+              </span>
+              <input type="checkbox" id="checkMaskIsolation" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+            </label>
+
+            <label class="flex items-center justify-between cursor-pointer text-slate-400 hover:text-slate-200">
+              <span class="text-[11px]">Show Index &amp; Category Badges</span>
+              <input type="checkbox" id="checkShowLabels" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+            </label>
+            <label class="flex items-center justify-between cursor-pointer text-slate-400 hover:text-slate-200">
+              <span class="text-[11px]">Crisp Pixel Rendering (Nearest-Neighbor)</span>
+              <input type="checkbox" id="checkPixelated" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+            </label>
+          </div>
+        </details>
+      </aside>
+
+      <!-- CENTER: Interactive Canvas Viewport -->
+      <section class="flex-1 relative bg-slate-950 overflow-hidden flex flex-col">
+
+
+        <!-- Floating Sidebar Collapse Toggles -->
+        <button id="btnToggleLeftSidebar" type="button" class="absolute top-3 left-3 z-20 px-2 h-7 rounded-lg bg-slate-900/90 hover:bg-slate-800 backdrop-blur border border-slate-700/80 text-slate-300 hover:text-white text-xs font-medium shadow-lg transition flex items-center space-x-1" title="Collapse/Expand Tools Sidebar ([)">
+          <span>◧</span>
+          <span class="hidden xl:inline text-[11px]">Tools</span>
+        </button>
+        <button id="btnToggleRightSidebar" type="button" class="absolute top-3 right-3 z-20 px-2 h-7 rounded-lg bg-slate-900/90 hover:bg-slate-800 backdrop-blur border border-slate-700/80 text-slate-300 hover:text-white text-xs font-medium shadow-lg transition flex items-center space-x-1" title="Collapse/Expand Inspector Panel (])">
+          <span class="hidden xl:inline text-[11px]">Inspector</span>
+          <span>◨</span>
+        </button>
+
+        <!-- Floating Tool Tip Banner on top of Canvas -->
+        <div class="absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 px-3.5 py-1.5 rounded-full text-xs text-slate-300 shadow-xl flex items-center space-x-2 pointer-events-none max-w-[68%] truncate">
+          <span id="canvasStatusTip">💡 Scroll to zoom · Drag empty space to pan · Shift+Drag to box-select · Ctrl+K to search</span>
+        </div>
+
+        <!-- Canvas Container -->
+        <div id="canvasViewport" class="flex-1 w-full h-full relative cursor-default overflow-hidden bg-checker">
+          <canvas id="mainCanvas" class="absolute top-0 left-0 origin-top-left"></canvas>
+        </div>
+
+        <!-- Floating Zoom & View Controls (Bottom Right) -->
+        <div class="absolute bottom-4 right-4 z-10 flex items-center space-x-1.5 bg-slate-900/95 backdrop-blur border border-slate-800 p-1.5 rounded-xl shadow-2xl">
+          <button id="btnZoomOut" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Zoom Out (-)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+          </button>
+          <span id="zoomPercentText" class="w-12 text-center text-xs font-mono font-medium text-slate-300 cursor-pointer hover:text-rose-400 transition" title="Click to reset zoom to 100%">100%</span>
+          <button id="btnZoomIn" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Zoom In (+)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+          <div class="w-px h-4 bg-slate-700 mx-0.5"></div>
+          <button id="btnZoomFit" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition" title="Fit to Viewport">
+            Fit
+          </button>
+          <button id="btnZoomReset" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition" title="100% Actual Pixels">
+            1:1
+          </button>
+          <button id="btnZoom200" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition" title="200% Pixel Zoom">
+            2x
+          </button>
+          <button id="btnZoom400" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition" title="400% Detail Zoom">
+            4x
+          </button>
+          <div class="w-px h-4 bg-slate-700 mx-0.5"></div>
+          <button id="btnTogglePanMode" class="px-2.5 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition flex items-center space-x-1" title="Toggle canvas pan mode (H or hold Space)">
+            <span>🖐️ Pan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Sprite Inspector & Categorization -->
+      <aside id="inspectorPanel" class="w-80 bg-slate-900 border-l border-slate-800 flex flex-col flex-shrink-0 z-20 overflow-y-auto">
+        <!-- Inspector Header -->
+        <div class="p-3.5 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Sprite Inspector</span>
+            <span id="inspectorIndexBadge" class="text-[11px] bg-rose-500/20 text-rose-300 px-1.5 py-0.2 rounded font-mono font-bold">#1</span>
+            <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-1 py-0.2 rounded border border-emerald-500/20 font-mono hidden sm:inline" title="True contour isolation active">Mask Isolated</span>
+          </div>
+          <!-- Star button -->
+          <button id="btnInspectorStar" class="text-slate-400 hover:text-amber-400 transition" title="Star Sprite">
+            <svg id="iconStar" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+          </button>
+        </div>
+
+        <!-- Content when single item selected -->
+        <div id="inspectorSingleView" class="p-4 space-y-4 flex-1">
+          <!-- Sprite Preview Box -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Isolated Preview</span>
+              <!-- Background switcher for preview -->
+              <div class="flex items-center space-x-1">
+                <button id="prevBgChecker" class="w-4 h-4 rounded border border-slate-700 bg-checker text-[9px] flex items-center justify-center" title="Transparent Checker"></button>
+                <button id="prevBgWhite" class="w-4 h-4 rounded border border-slate-700 bg-white" title="White Background"></button>
+                <button id="prevBgDark" class="w-4 h-4 rounded border border-slate-700 bg-slate-900" title="Dark Background"></button>
+                <button id="prevBgRed" class="w-4 h-4 rounded border border-slate-700 bg-red-800" title="Crimson Background"></button>
+              </div>
+            </div>
+
+            <!-- Preview Card -->
+            <div id="inspectorPreviewCard" class="w-full h-44 rounded-xl border border-slate-800 bg-checker flex items-center justify-center p-3 relative overflow-hidden group">
+              <canvas id="inspectorCanvas" class="max-w-full max-h-full pixelated object-contain drop-shadow-md"></canvas>
+              <!-- Overlay dimension badge -->
+              <div id="inspectorDimBadge" class="absolute bottom-2 right-2 bg-slate-900/80 backdrop-blur px-2 py-0.5 rounded text-[10px] font-mono text-slate-300 border border-slate-800">
+                259 × 355 px
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons: Super Convenient! -->
+          <div class="grid grid-cols-2 gap-2">
+            <!-- Copy PNG directly to clipboard -->
+            <button id="btnCopyClipboard" class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-medium text-xs shadow-md shadow-emerald-500/20 transition flex items-center justify-center space-x-1.5 active:scale-95" title="Copy transparent PNG directly to clipboard">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <span>📋 Copy PNG</span>
+            </button>
+            <!-- Download Single PNG -->
+            <button id="btnDownloadSingle" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-medium text-xs transition flex items-center justify-center space-x-1.5 active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>⬇️ Save PNG</span>
+            </button>
+          </div>
+
+          <!-- Metadata Form -->
+          <div class="space-y-3 pt-1">
+            <!-- Sprite Name -->
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Sprite Name</label>
+              <div class="relative">
+                <input type="text" id="inputSpriteName" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none transition" placeholder="Enter value…">
+              </div>
+            </div>
+
+            <!-- Category Selection -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-medium text-slate-300">Category</label>
+                <button id="btnOpenCategoryManager" class="text-[11px] text-rose-400 hover:text-rose-300 transition">+ Manage Categories</button>
+              </div>
+              <!-- Category dropdown or quick pills -->
+              <select id="selectCategory" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none transition mb-2">
+                <!-- Dynamically populated -->
+              </select>
+              <!-- Quick pills -->
+              <div id="inspectorQuickCategories" class="flex flex-wrap gap-1">
+                <!-- Quick Category buttons -->
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Search Tags (comma-separated)</label>
+              <input type="text" id="inputSpriteTags" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none transition" placeholder="Enter value…">
+            </div>
+
+            <!-- Position & Size Readout -->
+            <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-slate-400 space-y-1">
+              <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Sheet Bounds</span>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono text-slate-300 pt-0.5">
+                <div>X: <span id="valX" class="text-slate-100">0</span> px</div>
+                <div>Y: <span id="valY" class="text-slate-100">0</span> px</div>
+                <div>W: <span id="valW" class="text-slate-100">0</span> px</div>
+                <div>H: <span id="valH" class="text-slate-100">0</span> px</div>
+              </div>
+            </div>
+
+            <!-- Single Item Delete Action -->
+            <button id="btnInspectorDeleteSingle" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:border-rose-500/50 font-medium text-xs transition flex items-center justify-center space-x-1.5 active:scale-95" title="Delete selected sprite (Del)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              <span>🗑️ Delete Sprite (Del)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content when multiple items selected -->
+        <div id="inspectorMultiView" class="hidden p-4 space-y-4 flex-1">
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-2">
+            <div class="w-10 h-10 mx-auto rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <h3 class="font-bold text-sm text-slate-200"><span id="multiSelectedCount" class="text-rose-400">0</span> Sprites Selected</h3>
+            <p class="text-xs text-slate-400">Batch-categorize, rename with templates, or merge into one sprite.</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Assign Category to Selection:</label>
+              <select id="selectMultiCategory" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none transition">
+                <!-- Dynamically populated -->
+              </select>
+              <button id="btnApplyMultiCategory" class="mt-2 w-full py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium transition">
+                Apply Category to Selected
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800">
+              <button id="btnOpenBatchRenameModal" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium border border-slate-700 transition flex items-center justify-center space-x-1.5">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                <span>Batch Rename (e.g. sprite_{index})</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800">
+              <button id="btnMergeSelectedMulti" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium border border-slate-700 transition flex items-center justify-center space-x-1.5">
+                <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                <span>Merge into Single Sprite</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800">
+              <button id="btnInspectorDeleteMulti" class="w-full py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:border-rose-500/50 rounded-lg text-xs font-medium transition flex items-center justify-center space-x-1.5 active:scale-95" title="Delete all selected sprites">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>🗑️ Delete Selected Sprites</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content when no item selected -->
+        <div id="inspectorEmptyView" class="hidden p-6 text-center text-slate-400 space-y-3 my-auto">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-medium text-slate-300">Select a Sprite</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Click any detected sprite on the canvas to preview, rename, or categorize it.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ==================== VIEW 2: ASSET LIBRARY GALLERY ==================== -->
+    <div id="viewGallery" class="w-full h-full hidden flex-col bg-slate-950 overflow-hidden">
+      <!-- Gallery Filter & Search Bar -->
+      <div class="p-4 bg-slate-900 border-b border-slate-800 space-y-3 flex-shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Search box -->
+          <div class="relative w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input type="text" id="inputGallerySearch" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-xl pl-9 pr-8 py-1.5 text-xs text-slate-100 focus:outline-none transition" placeholder="Enter value…">
+            <button id="btnClearSearch" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-200 text-xs">✕</button>
+          </div>
+
+          <!-- Sort and View options -->
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-slate-400">Sort:</span>
+            <select id="selectGallerySort" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
+              <option value="default">Reading Order</option>
+              <option value="size-desc">Size (Largest First)</option>
+              <option value="size-asc">Size (Smallest First)</option>
+              <option value="name-asc">Name (A–Z)</option>
+              <option value="category">Group by Category</option>
+            </select>
+
+            <div class="w-px h-4 bg-slate-800 mx-1"></div>
+
+            <!-- Card Size Toggle -->
+            <div class="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+              <button id="btnCardSizeSm" class="p-1 rounded text-slate-400 hover:text-white" title="Compact Cards">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+              </button>
+              <button id="btnCardSizeMd" class="p-1 rounded bg-slate-800 text-rose-400" title="Medium Cards">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect></svg>
+              </button>
+              <button id="btnCardSizeLg" class="p-1 rounded text-slate-400 hover:text-white" title="Large Cards">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"></rect><rect x="3" y="13" width="18" height="8" rx="2"></rect></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Batch Material Management Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnGallerySelectAll" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition" title="Select all visible sprites">Select All</button>
+            <button id="btnGalleryInvertSelect" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition" title="Invert current selection">Invert</button>
+            <div class="w-px h-4 bg-slate-800 mx-0.5"></div>
+            <button id="btnGalleryMergeSelected" disabled class="px-2.5 py-1 rounded-lg bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 font-medium transition flex items-center space-x-1 cursor-not-allowed opacity-50 hover:bg-indigo-600 hover:text-white" title="Merge selected fragments into one sprite">
+              <span>🔲 Merge Selected (<span id="galleryMergeCount">0</span>)</span>
+            </button>
+            <button id="btnGalleryAutoStitch" class="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-medium transition flex items-center space-x-1" title="Automatically stitch broken fragments">
+              <span>⚡ Auto-Stitch Fragments</span>
+            </button>
+            <div class="w-px h-4 bg-slate-800 mx-0.5"></div>
+            <button id="btnGalleryCleanNoise" class="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 font-medium transition flex items-center space-x-1" title="Select tiny specks under 20px">
+              <span>🧹 Select Noise (&lt;20px)</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Batch Category Dropdown -->
+            <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+              <span class="text-slate-400 text-[11px] px-1">Batch Category:</span>
+              <select id="selectGalleryBatchCategory" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded px-2 py-0.5 focus:outline-none">
+                <!-- Populated dynamically -->
+              </select>
+              <button id="btnGalleryApplyBatchCategory" disabled class="px-2.5 py-0.5 rounded bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-medium transition cursor-not-allowed opacity-50" title="Apply category to selected sprites">
+                Apply
+              </button>
+            </div>
+
+            <span id="gallerySelectedCountText" class="text-slate-400">0 selected</span>
+            <button id="btnGalleryDeleteSelected" disabled class="px-3 py-1 rounded-lg bg-rose-600/20 text-rose-400 border border-rose-500/30 hover:bg-rose-600 hover:text-white font-medium transition flex items-center space-x-1 cursor-not-allowed opacity-50">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              <span>Delete Selected</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="galleryCategoryFilterContainer" class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs">
+          <!-- Dynamically populated category pills with counts -->
+        </div>
+      </div>
+
+      <!-- Gallery Grid Viewport -->
+      <div class="flex-1 p-6 overflow-y-auto">
+        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <!-- Dynamically populated sprite cards -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="galleryEmptyState" class="hidden py-16 text-center text-slate-400 space-y-3">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-medium text-slate-200">No matching sprites found</h3>
+            <p class="text-xs text-slate-400 mt-1">Try switching categories or clearing your search query.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: BATCH EXPORT HUB ==================== -->
+    <div id="viewExport" class="w-full h-full hidden flex-col bg-slate-950 overflow-y-auto p-6 md:p-8">
+      <div class="max-w-4xl mx-auto space-y-6 w-full">
+        <!-- Banner -->
+        <div class="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-purple-950/40 to-slate-900 border border-rose-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+              <span>📦 Batch Export &amp; Delivery Hub</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">Review every sprite before exporting. Unchecked or deleted items are excluded from ZIP, atlas, and CSV exports.</p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span id="exportHubTotalCount" class="text-2xl font-bold font-mono text-rose-400">0</span>
+            <span class="text-xs text-slate-400 block">Ready to Export</span>
+          </div>
+        </div>
+
+        <!-- NEW: Export Material Inspection & Deletion/Exclusion Hub -->
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                <span>📋 Pre-Export Quality Check</span>
+                <span class="text-[11px] font-normal text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 rounded-full">Check to include · Uncheck to skip · Trash to delete</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">Uncheck imperfect cuts to skip them, or click 🗑️ to permanently remove noise specks.</p>
+            </div>
+            <!-- Statistics Badges -->
+            <div class="flex items-center space-x-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                Included: <b id="statExportIncluded">0</b>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">
+                Excluded: <b id="statExportExcluded">0</b>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                Total: <b id="statExportTotal">0</b>
+              </span>
+            </div>
+          </div>
+
+          <!-- Batch Action Toolbar in Export -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnExportSelectAll" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition">Include All</button>
+              <button id="btnExportDeselectAll" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition">Exclude All</button>
+              <button id="btnExportInvertSelect" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition">Invert</button>
+              <div class="w-px h-4 bg-slate-800 mx-1"></div>
+              <button id="btnExportExcludeNoise" class="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 font-medium transition flex items-center space-x-1" title="Exclude tiny specks under 20px from export">
+                <span>🧹 Exclude Noise (&lt;20px)</span>
+              </button>
+              <button id="btnExportDeleteExcluded" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-medium transition flex items-center space-x-1" title="Permanently delete unchecked sprites">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>Delete Excluded Permanently</span>
+              </button>
+            </div>
+
+            <!-- Search & Category filter -->
+            <div class="flex items-center space-x-2">
+              <input type="text" id="inputExportSearch" placeholder="Filter sprites…" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none w-36">
+              <select id="selectExportCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-300 focus:outline-none">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Interactive Material Grid -->
+          <div id="exportSpritesGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 max-h-80 overflow-y-auto p-1 bg-slate-950/70 rounded-xl border border-slate-800">
+            <!-- Dynamically populated cards with checkbox, thumbnail, size, warning tags, and delete button -->
+          </div>
+        </div>
+
+        <!-- Export Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Card 1: Organized ZIP Archive -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Categorized PNG ZIP Archive</h3>
+                  <span class="text-[11px] text-slate-400">Recommended for asset packs &amp; teams</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Organizes transparent PNGs into category folders (such as <code class="text-rose-400">/Characters/</code> and <code class="text-amber-400">/Props/</code>), with optional <code class="text-slate-300">metadata.json</code> and an offline <code class="text-slate-300">catalog.html</code> gallery.</p>
+              <!-- Options -->
+              <div class="space-y-1.5 pt-2 text-xs">
+                <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="zipOptFolders" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+                  <span>Group PNGs into category subfolders</span>
+                </label>
+                <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="zipOptMetaJson" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+                  <span>Include metadata.json with bounds &amp; tags</span>
+                </label>
+                <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="zipOptCatalogHtml" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-rose-500">
+                  <span>Include offline catalog.html visual sheet</span>
+                </label>
+              </div>
+            </div>
+
+            <button id="btnExportZipDetailed" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-medium text-xs shadow-md shadow-rose-500/20 transition flex items-center justify-center space-x-2 active:scale-98">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>Download ZIP Archive</span>
+            </button>
+          </div>
+
+          <!-- Card 2: Game Engine Texture Atlas -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Game Engine Texture Atlas (PNG + JSON)</h3>
+                  <span class="text-[11px] text-slate-400">Phaser / PixiJS / TexturePacker JSON loaders</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Packs the background-free sprites into an atlas PNG (MaxRects, 2 px padding, 1 px edge extrusion, extra pages when full) with a matching TexturePacker JSON (Hash) file.
+              </p>
+              <div class="p-2.5 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-400 overflow-x-auto">
+                atlas.png + atlas.json → this.load.atlas("sprites", "atlas.png", "atlas.json")
+              </div>
+            </div>
+
+            <button id="btnExportAtlasJson" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-medium text-xs transition flex items-center justify-center space-x-2 active:scale-98">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>Download Atlas (PNG + JSON)</span>
+            </button>
+          </div>
+
+          <!-- Card 3: CSV Manifest Table -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">CSV Asset Manifest (Excel / Sheets)</h3>
+                  <span class="text-[11px] text-slate-400">Spreadsheets &amp; inventory tracking</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Includes index, name, category, tags, and bounding coordinates (X, Y, W, H)—ready for Excel, Google Sheets, Notion, or Airtable.
+              </p>
+            </div>
+
+            <button id="btnExportCsv" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-medium text-xs transition flex items-center justify-center space-x-2 active:scale-98">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>Export CSV Manifest</span>
+            </button>
+          </div>
+
+          <!-- Card 4: Project Backup & Restore -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Project Backup &amp; Restore</h3>
+                  <span class="text-[11px] text-slate-400">Save all slices, masks &amp; categories</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Export all slice masks, custom names, categories, and exclusion states as a compact JSON backup to resume anytime.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnBackupProject" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-xs transition flex items-center justify-center space-x-1.5 active:scale-98">
+                <span>💾 Export Backup</span>
+              </button>
+              <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-xs transition flex items-center justify-center space-x-1.5 active:scale-98 text-center">
+                <span>📂 Restore Backup</span>
+                <input type="file" id="inputRestoreProject" accept=".json" class="hidden">
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Batch Rename Modal -->
+  <div id="modalBatchRename" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+          <span>Batch Rename Sprites</span>
+        </h3>
+        <button id="btnCloseBatchRenameModal" class="text-slate-400 hover:text-slate-200 text-sm">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-300 mb-1">Naming Template</label>
+          <input type="text" id="inputRenamePattern" value="{category}_{index}" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 font-mono">
+          <p class="text-[10px] text-slate-400 mt-1">Variables: <code class="text-rose-400">{category}</code>, <code class="text-amber-400">{index}</code>, <code class="text-emerald-400">{w}</code>, <code class="text-emerald-400">{h}</code></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-300 mb-1">Start Index</label>
+            <input type="number" id="inputRenameStartIndex" value="1" min="0" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 font-mono">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-300 mb-1">Zero Padding</label>
+            <select id="selectRenameDigits" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 font-mono">
+              <option value="1">1 digit (1, 2, 3)</option>
+              <option value="2" selected>2 digits (01, 02, 03)</option>
+              <option value="3">3 digits (001, 002, 003)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Preview Sample -->
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+          <span class="text-slate-400 font-medium">Live Preview (first 3):</span>
+          <div id="renamePreviewList" class="font-mono text-slate-200 space-y-0.5">
+            <!-- Dynamically populated preview -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-800">
+        <button id="btnCancelBatchRename" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">Cancel</button>
+        <button id="btnConfirmBatchRename" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium shadow-md shadow-rose-500/20">Apply Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Category Manager Modal -->
+  <div id="modalCategoryManager" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+          <span>Manage Categories</span>
+        </h3>
+        <button id="btnCloseCategoryModal" class="text-slate-400 hover:text-slate-200 text-sm">✕</button>
+      </div>
+
+      <!-- Add New Category -->
+      <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
+        <span class="font-medium text-slate-300 block">Add New Category</span>
+        <div class="flex items-center space-x-2">
+          <input type="text" id="inputNewCatIcon" value="🏷️" class="w-10 text-center bg-slate-900 border border-slate-700 rounded-lg py-1.5 text-xs text-white" title="Category emoji icon">
+          <input type="text" id="inputNewCatName" placeholder="Category name (e.g. Weapons)" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="color" id="inputNewCatColor" value="#f43f5e" class="w-8 h-8 rounded cursor-pointer border border-slate-700 bg-transparent">
+          <button id="btnAddCategory" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg font-medium text-xs flex-shrink-0">Add</button>
+        </div>
+      </div>
+
+      <!-- Existing Categories List -->
+      <div class="space-y-1.5 text-xs max-h-60 overflow-y-auto">
+        <span class="text-slate-400 font-medium text-[11px] block mb-1">Current Categories</span>
+        <div id="categoryManagerList" class="space-y-1.5">
+          <!-- Dynamically populated category items -->
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-slate-800">
+        <button id="btnDoneCategoryModal" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Help & Guide Modal -->
+  <div id="modalHelp" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+          <span>🎨 SpriteVault Quick Guide &amp; Shortcuts</span>
+        </h3>
+        <button id="btnCloseHelpModal" class="text-slate-400 hover:text-slate-200 text-sm">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5">
+          <h4 class="font-bold text-rose-400 flex items-center space-x-1.5">
+            <span>💡 Pro Tips for Faster Slicing</span>
+          </h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li><strong class="text-white">Copy Transparent PNG to Clipboard:</strong> Click “📋 Copy PNG” in the Inspector to paste straight into Figma, Photoshop, Discord, or PowerPoint with <kbd class="bg-slate-800 px-1 rounded font-mono">Ctrl+V</kbd>.</li>
+            <li><strong class="text-white">Transparent by Default:</strong> On white, black or colored sheets, every exported PNG is cut along the sprite’s own outline, so it is already transparent.</li>
+            <li><strong class="text-white">Merge Distance Slider:</strong> Raise Merge Distance to unite floating sparkles or multi-part icons; lower it to 0px when neighboring sprites sit tightly together.</li>
+            <li><strong class="text-white">Template Batch Rename:</strong> Multi-select sprites and apply clean patterns like <code class="text-amber-400">rpg_{category}_{index}</code> before exporting.</li>
+            <li><strong class="text-white">Categorized ZIP Delivery:</strong> Export sorted PNG folders alongside <code class="text-amber-400">metadata.json</code> and an offline <code class="text-amber-400">catalog.html</code> preview.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-2">⌨️ Keyboard Shortcuts</h4>
+          <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Select Tool</span>
+              <span class="text-rose-400">V</span>
+            </div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Pan Canvas</span>
+              <span class="text-rose-400">H</span>
+            </div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Magic Brush (S/M/L)</span>
+              <span class="text-rose-400">B</span>
+            </div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Delete Selected</span>
+              <span class="text-rose-400">Delete / Backspace</span>
+            </div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Multi-Select</span>
+              <span class="text-rose-400">Shift + Click</span>
+            </div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800 flex justify-between">
+              <span class="text-slate-400">Quick Pan</span>
+              <span class="text-rose-400">Space + Drag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-slate-800">
+        <button id="btnDoneHelpModal" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium">Got It</button>
+      </div>
+    </div>
+  </div>
+
+    
+    </div><!-- /#appWorkspace -->
+  </section>
+
+  <!-- ==================== STORY, FACTS, AUDIENCES, COMPARISON, GUIDES & FAQ ==================== -->
+  <section id="editorial-story" aria-label="About SpriteVault" class="bg-[#F6F3EC] text-[#141311] select-text">
+    <div class="max-w-5xl mx-auto px-6 py-20 space-y-20">
+
+      <!-- Story -->
+      <article class="reveal-up space-y-6" aria-labelledby="origin-story-lead">
+        <div class="inline-flex items-center space-x-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#C83E2B]">
+          <span>Why SpriteVault exists</span>
+          <span class="text-[#141311]/25">•</span>
+          <span class="text-[#5A564E]">Runs in your browser · Nothing uploaded</span>
+        </div>
+        <h2 id="origin-story-lead" class="font-editorial text-4xl sm:text-5xl text-[#141311] leading-[1.05] max-w-3xl">
+          It&rsquo;s 2 a.m. at a game jam. You have 70 sprites on one sheet, and your engine wants 70 separate files.
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm sm:text-base text-[#5A564E] leading-relaxed pt-2">
+          <div class="space-y-4">
+            <p>The art finally looks right. Maybe you drew it, maybe an AI image generator did: a whole cast of characters, props and icons in one image, on a solid black background. Now the boring part starts.</p>
+            <p>A grid slicer cuts the fox&rsquo;s tail in half, because nothing on the sheet lines up in neat squares. A free website wants you to upload your unreleased art first. Cropping by hand in Photoshop means drawing 70 boxes and erasing 70 backgrounds. There goes the rest of the night.</p>
+          </div>
+          <div class="space-y-4">
+            <p><strong class="text-[#141311] font-semibold">SpriteVault turns that into a one-minute job.</strong> Drop the sheet in. It reads the pixels, finds where each sprite starts and stops, removes the background, and gives you every sprite as its own transparent PNG, named, sorted into folders and ready to zip or pack into a texture atlas.</p>
+            <p>The sheet at the top of this page is a real test: 70 pixel-art animals on black. SpriteVault found all 70 the moment the page loaded. When two sprites touch, like a lantern hanging from a sign, click <strong class="text-[#141311] font-semibold">Smart Split</strong> or draw one line with the <strong class="text-[#141311] font-semibold">Curve Knife</strong>.</p>
+            <p class="font-mono-tech text-xs text-[#1F5C4A] bg-[#1F5C4A]/8 border border-[#1F5C4A]/20 rounded-xl px-4 py-3">
+              Check it yourself: open your browser&rsquo;s DevTools &rarr; Network tab and slice a sheet. Your image is never sent anywhere.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- At a glance: short, quotable facts -->
+      <section aria-labelledby="facts-heading" class="reveal-up space-y-6 pt-10 border-t border-[#141311]/12">
+        <h2 id="facts-heading" class="font-editorial text-3xl sm:text-4xl text-[#141311]">SpriteVault at a glance</h2>
+        <p class="text-sm sm:text-base text-[#5A564E] leading-relaxed max-w-3xl">SpriteVault is a free, open-source web app that splits a sprite sheet into separate transparent PNG images. It finds sprites of any size automatically, removes the background, separates sprites that touch, and exports PNG files, a ZIP, a texture atlas or a CSV list. Everything runs in your browser; images are never uploaded.</p>
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10 text-sm border-t border-[#141311]/10">
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Price</dt>
+            <dd class="text-[#141311]">Free. No account, no watermark, no export limit.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">License</dt>
+            <dd class="text-[#141311]">MIT open source.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Works on</dt>
+            <dd class="text-[#141311]">Sprite sheets on a transparent, white, black or other solid-color background, including gradient and JPEG-noisy backgrounds from AI image generators.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Input</dt>
+            <dd class="text-[#141311]">PNG, JPG, WebP and any other image your browser can open. Load several sheets at once or paste with Ctrl+V.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Output</dt>
+            <dd class="text-[#141311]">Separate transparent PNGs; a ZIP with category folders, metadata.json and a catalog.html preview; atlas.png + JSON (TexturePacker JSON Hash); a CSV list; a project backup (.json).</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Privacy</dt>
+            <dd class="text-[#141311]">Images are processed on your computer and never uploaded. No accounts, no analytics.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Runs in</dt>
+            <dd class="text-[#141311]">Current desktop browsers. Built and tested in Chrome and Edge.</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-[#141311]/10">
+            <dt class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8A8479] pt-0.5">Version</dt>
+            <dd class="text-[#141311]">1.1, December 2026.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Who it's for -->
+      <section aria-labelledby="workflows-heading" class="reveal-up space-y-7 pt-10 border-t border-[#141311]/12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h2 id="workflows-heading" class="font-editorial text-3xl sm:text-4xl text-[#141311]">Who uses SpriteVault</h2>
+          <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#8A8479]">Games · Stickers · Asset packs</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="silk-card bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6 space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C83E2B]">01 · Game developers</div>
+            <h3 class="font-editorial text-2xl text-[#141311]">Phaser, PixiJS, Unity &amp; Godot</h3>
+            <p class="text-sm text-[#5A564E] leading-relaxed">
+              Get each sprite as its own PNG to drop into any engine, or one packed <code class="font-mono-tech text-xs text-[#141311]">atlas.png</code> plus a TexturePacker-format JSON that Phaser and PixiJS load in one line.
+            </p>
+          </div>
+          <div class="silk-card bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6 space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#1F5C4A]">02 · Sticker &amp; emote makers</div>
+            <h3 class="font-editorial text-2xl text-[#141311]">Discord, Twitch, Etsy &amp; iMessage</h3>
+            <p class="text-sm text-[#5A564E] leading-relaxed">
+              Cut a sheet of stickers or emotes into single transparent PNGs. Copy one straight to your clipboard, or download the whole set as a ZIP with a <code class="font-mono-tech text-xs text-[#141311]">catalog.html</code> preview page.
+            </p>
+          </div>
+          <div class="silk-card bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6 space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5A564E]">03 · Asset sellers</div>
+            <h3 class="font-editorial text-2xl text-[#141311]">itch.io, Gumroad &amp; team libraries</h3>
+            <p class="text-sm text-[#5A564E] leading-relaxed">
+              Rename dozens of files at once with patterns like <code class="font-mono-tech text-xs text-[#141311]">rpg_{category}_{index}</code>, sort them into folders, and ship a CSV list of every sprite with its size and position.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest comparison -->
+      <section aria-labelledby="compare-heading" class="reveal-up space-y-5 pt-10 border-t border-[#141311]/12">
+        <h2 id="compare-heading" class="font-editorial text-3xl sm:text-4xl text-[#141311]">SpriteVault vs. grid slicers vs. cropping by hand</h2>
+        <div class="overflow-x-auto rounded-2xl border border-[#141311]/14 bg-[#FAF8F3]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <caption class="sr-only">How SpriteVault compares with grid-based sprite slicers and manual cropping in Photoshop or Aseprite</caption>
+            <thead class="bg-[#EDE8DC]/80 text-[#141311] border-b border-[#141311]/12">
+              <tr>
+                <th scope="col" class="py-3.5 px-5 font-semibold">Task</th>
+                <th scope="col" class="py-3.5 px-5 font-semibold text-[#C83E2B]">SpriteVault</th>
+                <th scope="col" class="py-3.5 px-5 font-semibold">Grid slicers</th>
+                <th scope="col" class="py-3.5 px-5 font-semibold">Cropping by hand (Photoshop, Aseprite)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#141311]/10 text-[#5A564E]">
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">Sprites of different sizes, not on a grid</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">Found automatically</td>
+                <td class="py-3.5 px-5">Cut along fixed rows and columns, so odd sizes get chopped</td>
+                <td class="py-3.5 px-5">You draw every box</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">Solid background (white, black, any color)</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">Removed automatically, edges cleaned</td>
+                <td class="py-3.5 px-5">Background stays in every cell</td>
+                <td class="py-3.5 px-5">Magic wand or eraser, sprite by sprite</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">Sprites that touch</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">Smart Split or one Curve Knife line</td>
+                <td class="py-3.5 px-5">Stay merged or get cut in the wrong place</td>
+                <td class="py-3.5 px-5">Erase by hand</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">Your unreleased art</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">Never leaves your browser</td>
+                <td class="py-3.5 px-5">Online tools may upload it to their server</td>
+                <td class="py-3.5 px-5">Stays on your computer</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">What you get</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">PNGs, ZIP with folders, atlas PNG + JSON, CSV</td>
+                <td class="py-3.5 px-5">Usually a set of PNGs</td>
+                <td class="py-3.5 px-5">Whatever you export one by one</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-5 font-medium text-[#141311]">Price</th>
+                <td class="py-3.5 px-5 text-[#1F5C4A] font-semibold">Free, MIT open source</td>
+                <td class="py-3.5 px-5">Varies</td>
+                <td class="py-3.5 px-5">Photoshop: subscription · Aseprite: one-time purchase</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-[#5A564E] leading-relaxed max-w-3xl">
+          <strong class="text-[#141311] font-semibold">Already in Unity or Godot?</strong> Both engines can auto-slice sprites that sit on a transparent background. SpriteVault helps most when the sheet has a solid background, when sprites touch, or when you want clean PNG files that work in any engine. And if your sheet is a true grid of same-size animation frames, a grid slicer is the right tool: it keeps every frame the same size.
+        </p>
+      </section>
+
+      <!-- Guides -->
+      <section aria-labelledby="guides-heading" class="reveal-up space-y-6 pt-10 border-t border-[#141311]/12">
+        <h2 id="guides-heading" class="font-editorial text-3xl sm:text-4xl text-[#141311]">Guides</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <a href="./guides/split-irregular-sprite-sheets.html" class="silk-card group block bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.15em] text-[#C83E2B]">Guide · Slicing</span>
+            <h3 class="font-editorial text-2xl text-[#141311] mt-1.5 group-hover:text-[#C83E2B] transition">How to Split a Sprite Sheet That Isn&#x27;t on a Grid</h3>
+            <p class="text-xs sm:text-sm text-[#5A564E] mt-2 leading-relaxed">Why grid slicers chop up sheets where every sprite is a different size, and how to get each sprite out as its own PNG.</p>
+          </a>
+          <a href="./guides/ai-sprite-sheet-to-unity-godot.html" class="silk-card group block bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.15em] text-[#1F5C4A]">Guide · Game engines</span>
+            <h3 class="font-editorial text-2xl text-[#141311] mt-1.5 group-hover:text-[#C83E2B] transition">AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot</h3>
+            <p class="text-xs sm:text-sm text-[#5A564E] mt-2 leading-relaxed">From one big AI-generated image to clean PNGs and an atlas your engine loads, with the exact code for Phaser and PixiJS.</p>
+          </a>
+          <a href="./guides/remove-white-background-pixel-art.html" class="silk-card group block bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.15em] text-[#5A564E]">Guide · Backgrounds</span>
+            <h3 class="font-editorial text-2xl text-[#141311] mt-1.5 group-hover:text-[#C83E2B] transition">Remove a White or Black Background from Pixel Art Without Halos</h3>
+            <p class="text-xs sm:text-sm text-[#5A564E] mt-2 leading-relaxed">Why background removal leaves white halos or eats dark outlines, and how to get clean transparent PNGs.</p>
+          </a>
+          <a href="./guides/zero-upload-browser-sprite-slicer.html" class="silk-card group block bg-[#FAF8F3] border border-[#141311]/12 rounded-2xl p-6">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.15em] text-[#1F5C4A]">Guide · Privacy</span>
+            <h3 class="font-editorial text-2xl text-[#141311] mt-1.5 group-hover:text-[#C83E2B] transition">Slice Sprite Sheets Without Uploading Your Art</h3>
+            <p class="text-xs sm:text-sm text-[#5A564E] mt-2 leading-relaxed">What happens to an uploaded image, how browser-only tools avoid it, and how to check any tool in 30 seconds.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ (the same questions and answers are in the FAQPage structured data above) -->
+      <section aria-labelledby="faq-heading" class="reveal-up space-y-5 pt-10 border-t border-[#141311]/12">
+        <h2 id="faq-heading" class="font-editorial text-3xl sm:text-4xl text-[#141311]">Frequently asked questions</h2>
+        <div class="divide-y divide-[#141311]/12 border-t border-b border-[#141311]/12">
+          <details class="group py-4" open>
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">How do I split a sprite sheet into separate PNG files?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Open SpriteVault and drop your sheet onto the page, click Upload Images, or paste it with Ctrl+V. It finds every sprite automatically, with no grid to set up. Then open Batch Export and click Export ZIP: each sprite downloads as its own transparent PNG, sorted into folders.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Can it slice a sprite sheet that isn&#x27;t on a grid?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Yes, that&#x27;s what it&#x27;s built for. Instead of cutting rows and columns, SpriteVault looks at the pixels and treats each group of connected pixels as one sprite. A tall tree and a tiny coin on the same sheet each get their own tight box, and small detached details like sparkles stay with the sprite they belong to.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Does it work with AI-generated sprite sheets?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Yes. Sheets from AI image generators often have sprites of every size and a background that is white, black or slightly uneven, with JPEG noise. Auto Detect finds the background color, and Follow Gradient / Noisy Backgrounds (on by default) handles uneven backgrounds. The demo on this page, 70 pixel-art animals on a black background, slices into exactly 70 sprites.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">How do I remove a white or black background from a sprite sheet?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Usually you don&#x27;t have to do anything. Auto Detect samples the edges of the sheet to find the background color, and every sprite is cut out along its own outline, so exported PNGs are transparent around the sprite. On white backgrounds, Clean Anti-Aliased Edges removes the light fringe; on black backgrounds, dark outlines and shading are kept. If the wrong color is picked, choose White / Light or click the background with the Eyedropper.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">How do I separate sprites that touch each other?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Select the merged sprite and click Smart Split. It cuts thin links such as strings and necks and keeps each part whole. You can also press C and draw a line through the gap with the Curve Knife, lower Merge Distance to 0 px, or set Smart Bridge Decouple to Decouple Thin Bridges to do it for the whole sheet.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Is my artwork uploaded anywhere?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">No. Slicing, background removal and every export run in your browser on your own computer, and your images are never sent to a server. The page loads its code and fonts from the web like any site, but you can open your browser&#x27;s Network tab while you work and see that no image data goes out.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Can I export a texture atlas for Phaser, PixiJS, Unity or Godot?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Yes for Phaser and PixiJS: Download Atlas (PNG + JSON) gives you atlas.png plus a JSON file in TexturePacker&#x27;s JSON (Hash) format, which both load directly. Unity and Godot don&#x27;t read that JSON out of the box, so for them the simplest path is Export ZIP: drag the folder of separate PNGs into your project.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">What image formats can I use?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Any image your browser can open, including PNG (with or without transparency), JPG and WebP. You can load several sheets at once; each sheet&#x27;s background is handled separately.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Can I save my work and finish later?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Yes. In Batch Export, Project Backup saves one .json file with the image, every sprite box, names, categories and your settings. Restore it later, even in another browser, to pick up where you left off.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-[#141311] list-none flex items-center justify-between gap-4">
+              <h3 class="font-semibold">Is SpriteVault free for commercial projects?</h3>
+              <span class="text-[#C83E2B] group-open:rotate-45 transition text-xl leading-none font-light" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#5A564E] mt-3 leading-relaxed max-w-3xl">Yes. It is free and open source under the MIT license, with no account, no watermark and no export limit. SpriteVault claims no rights to your images; everything you export is yours.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="bg-[#F6F3EC] text-[#141311] select-text">
+    <div class="max-w-5xl mx-auto px-6 pb-12">
+      <div class="pt-8 border-t border-[#141311]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5A564E]">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-editorial text-lg text-[#141311]">SpriteVault</span>
+          <span>·</span>
+          <span>Free, open-source sprite sheet slicer (MIT)</span>
+          <span>·</span>
+          <span>Made by <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="underline underline-offset-2 hover:text-[#141311]">waterdolphinkiller</a></span>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-5 font-mono-tech text-[11px]">
+          <a href="#top" class="hover:text-[#141311] transition">Top ↑</a>
+          <a href="#appWorkspace" class="hover:text-[#141311] transition">Slicer</a>
+          <a href="https://github.com/waterdolphinkiller/spritevault" target="_blank" rel="noopener" class="hover:text-[#141311] transition">GitHub</a>
+          <a href="./llms.txt" class="hover:text-[#141311] transition">llms.txt</a>
+          <a href="./sitemap.xml" class="hover:text-[#141311] transition">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+<!-- FULL-SCREEN DRAG & DROP OVERLAY -->
+  <div id="dropZoneOverlay" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-6 pointer-events-none">
+    <div class="w-full max-w-lg rounded-3xl border-2 border-dashed border-rose-400 bg-slate-900/90 p-10 text-center shadow-2xl shadow-rose-500/20 space-y-3">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-600 flex items-center justify-center shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+      </div>
+      <h3 class="text-xl font-bold text-white">Drop Sprite Sheet(s) Anywhere</h3>
+      <p class="text-xs sm:text-sm text-slate-300">PNG, JPG, WebP, or SVG · Drop multiple sheets to stitch &amp; slice together</p>
+      <p class="text-[11px] text-emerald-400 font-medium">🔒 100% browser-local — zero server uploads</p>
+    </div>
+  </div>
+
+  <!-- QUICK SEARCH & COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div id="modalQuickSearch" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-start justify-center pt-[12vh] p-4">
+    <div class="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh]">
+      <div class="p-3 border-b border-slate-800 flex items-center space-x-2.5">
+        <svg class="w-4 h-4 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <input id="inputQuickSearch" type="text" autocomplete="off" placeholder="Search commands (e.g. Knife, ZIP, Atlas, Stitch) or jump to any sprite…" class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none">
+        <kbd class="text-[10px] font-mono bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded border border-slate-700">Esc</kbd>
+      </div>
+      <div id="quickSearchResults" class="overflow-y-auto p-2 space-y-1 text-xs"></div>
+      <div class="px-3 py-2 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-[11px] text-slate-500">
+        <span>↑↓ Navigate · Enter to run / locate</span>
+        <span>Ctrl+K to toggle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script src="./js/demo-image.js"></script>
+  <script src="./js/hero-showcase.js" defer></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

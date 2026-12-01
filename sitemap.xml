@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://waterdolphinkiller.github.io/spritevault/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waterdolphinkiller.github.io/spritevault/guides/zero-upload-browser-sprite-slicer.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+</urlset>

@@ -1,0 +1,117 @@
+# SpriteVault: full reference
+
+> SpriteVault is a free, open-source web app that splits a sprite sheet into separate transparent PNG images. It finds sprites of any size automatically, removes the background, separates sprites that touch, and exports PNG files, a ZIP, a texture atlas or a CSV list. Everything runs in your browser; images are never uploaded.
+
+- App: https://waterdolphinkiller.github.io/spritevault/
+- Source code: https://github.com/waterdolphinkiller/spritevault (MIT license)
+- Maintainer: waterdolphinkiller (https://github.com/waterdolphinkiller)
+- Version: 1.1, updated 2026-12-02
+
+## Key facts
+
+- Price: Free. No account, no watermark, no export limit.
+- License: MIT open source.
+- Works on: Sprite sheets on a transparent, white, black or other solid-color background, including gradient and JPEG-noisy backgrounds from AI image generators.
+- Input: PNG, JPG, WebP and any other image your browser can open. Load several sheets at once or paste with Ctrl+V.
+- Output: Separate transparent PNGs; a ZIP with category folders, metadata.json and a catalog.html preview; atlas.png + JSON (TexturePacker JSON Hash); a CSV list; a project backup (.json).
+- Privacy: Images are processed on your computer and never uploaded. No accounts, no analytics.
+- Runs in: Current desktop browsers. Built and tested in Chrome and Edge.
+- Version: 1.1, December 2026.
+
+## The problem it solves
+
+A sprite sheet is one image holding many sprites. Hand-drawn prop sheets, sticker sheets and sheets from AI image generators rarely sit on a fixed grid: sprites have different sizes and spacing, sometimes touch, and often sit on a white, black or slightly uneven background. Grid slicers cut such sheets in the wrong places, cropping by hand in Photoshop or Aseprite takes hours, and many free online tools upload the image to a server. SpriteVault finds each sprite from the pixels, removes the background and exports every sprite separately, all inside the browser.
+
+## How to split a sprite sheet with SpriteVault
+
+1. Add your sprite sheet: Drop a PNG, JPG or WebP sheet onto the page, click Upload Images, or paste it with Ctrl+V. You can add several sheets at once.
+2. Check the automatic result: SpriteVault detects the background and draws a box around every sprite. Leave Background Detection on Auto Detect unless it picked the wrong color.
+3. Fix sprites that touch or fell apart: Select a merged sprite and click Smart Split, or press C and draw a line with the Curve Knife. Select pieces that belong together and press M to merge them.
+4. Export: Open Batch Export and choose Export ZIP for separate transparent PNGs, Download Atlas for atlas.png plus JSON, or Export CSV Manifest for a list of every sprite.
+
+## Features
+
+- Automatic slicing of irregular, non-grid sprite sheets
+- Background detection for transparent, white, black and solid-color sheets, including gradient and noisy backgrounds
+- Clean anti-aliased edges without white halos; dark outlines kept on black backgrounds
+- Smart Split and a freehand Curve Knife for sprites that touch
+- Merge, move, resize and re-cut sprite boxes by hand, with 25-step undo
+- Batch rename with templates such as {category}_{index}
+- ZIP export of transparent PNGs with category folders, metadata.json and catalog.html
+- Texture atlas export: atlas.png plus TexturePacker JSON (Hash) for Phaser and PixiJS
+- CSV manifest export and project backup/restore
+- Runs entirely in the browser; images are never uploaded
+
+## How the slicing works
+
+- Background: Auto Detect samples the edges of the sheet and chooses transparent (alpha) or a solid color. Manual modes: Alpha Channel, White / Light, Eyedropper. Follow Gradient / Noisy Backgrounds (on by default) follows gradients, vignettes and JPEG noise.
+- Sprites: each group of connected non-background pixels becomes one sprite with its own pixel mask, so close neighbors never bleed into each other's crop.
+- Small detached details (sparkles, dots) join the nearest sprite by pixel distance; a detached shape at least 3 times the typical sprite size on the sheet stays its own sprite.
+- Min Size is automatic (a quarter of the sheet's typical sprite size, between 4 and 18 px), so 16x16 icons are kept.
+- Enclosed background (holes): Auto keeps small enclosed areas such as eyes and makes large ones (ring centers, gaps between limbs) transparent.
+- Edges: Clean Anti-Aliased Edges removes the light halo on white backgrounds. On dark backgrounds edge cleanup is skipped and background following is stricter, so dark outlines and shading are kept.
+- Touching sprites: Smart Split cuts thin links (strings, necks) and keeps each part whole; the Curve Knife (C) splits along a hand-drawn line; Merge Distance 0 separates sprites one pixel apart; Decouple Thin Bridges does thin-link splitting for the whole sheet (off by default).
+- Manual editing: select, move, resize (the sprite is re-cut from the new area), merge selected (M), Magic Brush (B), 25-step undo.
+- Tested result: the built-in demo, 70 pixel-art animals on a black background, slices into exactly 70 sprites.
+
+## Exports
+
+- Export ZIP: one transparent PNG per sprite in category folders, with metadata.json and an offline catalog.html preview.
+- Download Atlas (PNG + JSON): atlas.png packed with MaxRects (2 px padding, 1 px edge extrusion) plus atlas.json in TexturePacker JSON (Hash) format. Very large sets are split into numbered PNG + JSON pairs. Phaser 3: this.load.atlas('key', 'atlas.png', 'atlas.json'). PixiJS 8: await Assets.load('atlas.json').
+- Export CSV Manifest: UTF-8 CSV with Index, Name, Category, Tags, X, Y, Width, Height, Starred.
+- Project Backup: one .json file with the image, sprite boxes, masks, names, categories and settings; Restore continues the work in any browser.
+
+## Limits (stated honestly)
+
+- No fixed-grid mode: for animation frames that must keep the same cell size, a grid slicer is the better tool.
+- Unity and Godot do not read TexturePacker JSON out of the box; import the separate PNGs from the ZIP export instead.
+- Built and tested in Chrome and Edge. The page loads Tailwind CSS, Google Fonts and JSZip from public CDNs, so it needs an internet connection to start.
+
+## Frequently asked questions
+
+### How do I split a sprite sheet into separate PNG files?
+
+Open SpriteVault and drop your sheet onto the page, click Upload Images, or paste it with Ctrl+V. It finds every sprite automatically, with no grid to set up. Then open Batch Export and click Export ZIP: each sprite downloads as its own transparent PNG, sorted into folders.
+
+### Can it slice a sprite sheet that isn't on a grid?
+
+Yes, that's what it's built for. Instead of cutting rows and columns, SpriteVault looks at the pixels and treats each group of connected pixels as one sprite. A tall tree and a tiny coin on the same sheet each get their own tight box, and small detached details like sparkles stay with the sprite they belong to.
+
+### Does it work with AI-generated sprite sheets?
+
+Yes. Sheets from AI image generators often have sprites of every size and a background that is white, black or slightly uneven, with JPEG noise. Auto Detect finds the background color, and Follow Gradient / Noisy Backgrounds (on by default) handles uneven backgrounds. The demo on this page, 70 pixel-art animals on a black background, slices into exactly 70 sprites.
+
+### How do I remove a white or black background from a sprite sheet?
+
+Usually you don't have to do anything. Auto Detect samples the edges of the sheet to find the background color, and every sprite is cut out along its own outline, so exported PNGs are transparent around the sprite. On white backgrounds, Clean Anti-Aliased Edges removes the light fringe; on black backgrounds, dark outlines and shading are kept. If the wrong color is picked, choose White / Light or click the background with the Eyedropper.
+
+### How do I separate sprites that touch each other?
+
+Select the merged sprite and click Smart Split. It cuts thin links such as strings and necks and keeps each part whole. You can also press C and draw a line through the gap with the Curve Knife, lower Merge Distance to 0 px, or set Smart Bridge Decouple to Decouple Thin Bridges to do it for the whole sheet.
+
+### Is my artwork uploaded anywhere?
+
+No. Slicing, background removal and every export run in your browser on your own computer, and your images are never sent to a server. The page loads its code and fonts from the web like any site, but you can open your browser's Network tab while you work and see that no image data goes out.
+
+### Can I export a texture atlas for Phaser, PixiJS, Unity or Godot?
+
+Yes for Phaser and PixiJS: Download Atlas (PNG + JSON) gives you atlas.png plus a JSON file in TexturePacker's JSON (Hash) format, which both load directly. Unity and Godot don't read that JSON out of the box, so for them the simplest path is Export ZIP: drag the folder of separate PNGs into your project.
+
+### What image formats can I use?
+
+Any image your browser can open, including PNG (with or without transparency), JPG and WebP. You can load several sheets at once; each sheet's background is handled separately.
+
+### Can I save my work and finish later?
+
+Yes. In Batch Export, Project Backup saves one .json file with the image, every sprite box, names, categories and your settings. Restore it later, even in another browser, to pick up where you left off.
+
+### Is SpriteVault free for commercial projects?
+
+Yes. It is free and open source under the MIT license, with no account, no watermark and no export limit. SpriteVault claims no rights to your images; everything you export is yours.
+
+## Guides
+
+- [How to Split a Sprite Sheet That Isn't on a Grid](https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html): Why grid slicers chop up sheets where every sprite is a different size, and how to get each sprite out as its own PNG.
+- [AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot](https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html): From one big AI-generated image to clean PNGs and an atlas your engine loads, with the exact code for Phaser and PixiJS.
+- [Remove a White or Black Background from Pixel Art Without Halos](https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html): Why background removal leaves white halos or eats dark outlines, and how to get clean transparent PNGs.
+- [Slice Sprite Sheets Without Uploading Your Art](https://waterdolphinkiller.github.io/spritevault/guides/zero-upload-browser-sprite-slicer.html): What happens to an uploaded image, how browser-only tools avoid it, and how to check any tool in 30 seconds.

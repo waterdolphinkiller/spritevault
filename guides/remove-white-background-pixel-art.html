@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove a White or Black Background from Pixel Art Without Halos | SpriteVault</title>
+  <meta name="description" content="Why removing a background from pixel art leaves a white halo or eats dark outlines, and how to get clean transparent PNGs from white, black or colored sprite sheets.">
+  <meta name="author" content="waterdolphinkiller">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='14' y='14' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3Crect x='34' y='14' width='16' height='16' rx='2' fill='%23C83E2B'/%3E%3Crect x='14' y='34' width='16' height='16' rx='2' fill='%23C83E2B' opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SpriteVault">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html">
+  <meta property="og:title" content="Remove a White or Black Background from Pixel Art Without Halos">
+  <meta property="og:description" content="Why removing a background from pixel art leaves a white halo or eats dark outlines, and how to get clean transparent PNGs from white, black or colored sprite sheets.">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remove a White or Black Background from Pixel Art Without Halos">
+  <meta name="twitter:description" content="Why removing a background from pixel art leaves a white halo or eats dark outlines, and how to get clean transparent PNGs from white, black or colored sprite sheets.">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html#article",
+        "headline": "Remove a White or Black Background from Pixel Art Without Halos",
+        "description": "Why removing a background from pixel art leaves a white halo or eats dark outlines, and how to get clean transparent PNGs from white, black or colored sprite sheets.",
+        "image": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "author": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "mainEntityOfPage": "https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html",
+        "isPartOf": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#website"
+        },
+        "about": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#app"
+        },
+        "wordCount": 541
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SpriteVault",
+            "item": "https://waterdolphinkiller.github.io/spritevault/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://waterdolphinkiller.github.io/spritevault/#guides-heading"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Remove a White or Black Background from Pixel Art Without Halos",
+            "item": "https://waterdolphinkiller.github.io/spritevault/guides/remove-white-background-pixel-art.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen antialiased">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="../index.html" class="font-bold text-white tracking-tight flex items-center space-x-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500"></span>
+        <span>SpriteVault</span>
+      </a>
+      <a href="../index.html#appWorkspace" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm transition">
+        Open the slicer →
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-12 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center space-x-2">
+      <a href="../index.html" class="hover:text-slate-300">SpriteVault</a>
+      <span>/</span>
+      <a href="../index.html#guides-heading" class="hover:text-slate-300">Guides</a>
+      <span>/</span>
+      <span class="text-slate-400">Backgrounds</span>
+    </nav>
+
+    <article class="space-y-9">
+      <header class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-rose-400">Guide · Backgrounds</div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">Remove a White or Black Background from Pixel Art Without Halos</h1>
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed">You remove the white background, drop the sprite into your dark game level, and there it is: a thin, ugly white outline. Or the opposite: on a black sheet, the background tool eats the sprite&#x27;s black outline along with the background. Here&#x27;s why both happen and how to avoid them.</p>
+        <p class="text-xs text-slate-500">By <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · Updated <time datetime="2026-12-02">December 2, 2026</time> · 2 min read</p>
+      </header>
+
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Short answer</p>
+        <p class="text-slate-200 leading-relaxed">Remove the background by connected area instead of with a global color pick, and clean the blended edge pixels instead of keeping or deleting them. On black backgrounds, protect dark outlines. <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a> does all of this by default when it slices a sheet.</p>
+      </div>
+
+      <div class="space-y-9 text-sm sm:text-base">
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Where the white halo comes from</h2>
+          <p class="text-slate-300 leading-relaxed">Most artwork has anti-aliased edges: the pixels along the outline are a blend of the sprite's color and the background. On a white sheet, those pixels are partly white.</p>
+          <p class="text-slate-300 leading-relaxed">A magic wand at low tolerance leaves those light pixels behind, and they show up as a halo on dark backgrounds. Turn the tolerance up and the wand starts eating into the light parts of the sprite itself: highlights, white fur, eyes.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">How SpriteVault cleans the edge</h2>
+          <p class="text-slate-300 leading-relaxed">With <strong class="text-white font-semibold">Clean Anti-Aliased Edges</strong> on (the default), every edge pixel is treated as a mix of the sprite's color and the background color. SpriteVault works out how much of the pixel was background, makes it that much transparent, and removes the background tint. The result looks right on any background, light or dark.</p>
+          <p class="text-slate-300 leading-relaxed">Hard-edged pixel art isn't changed: its outline pixels aren't blends, so they stay fully opaque.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Black backgrounds: keeping dark outlines</h2>
+          <p class="text-slate-300 leading-relaxed">On a black sheet the risk flips. Outlines, shadows and dark fur are close to black, so a tool that's generous about what counts as background will eat them.</p>
+          <p class="text-slate-300 leading-relaxed">When the background is dark, SpriteVault is much stricter about following it into the sprite, and it skips edge cleanup. On the demo sheet of 70 animals on black, the penguin keeps its black outline, the gorilla keeps its dark shading and the toucan keeps its tail.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Holes inside a sprite</h2>
+          <p class="text-slate-300 leading-relaxed">Background can also show through a sprite: the middle of a ring, a window, the gap between an arm and a body. With <strong class="text-white font-semibold">Enclosed Background</strong> on <strong class="text-white font-semibold">Auto</strong>, large enclosed areas become transparent and small ones, like eyes and highlights, stay part of the sprite. You can switch to <strong class="text-white font-semibold">Keep all</strong> or <strong class="text-white font-semibold">Make all transparent</strong>.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Step by step</h2>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li>Drop your sheet into <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a>.</li><li>Leave Background Detection on <strong class="text-white font-semibold">Auto Detect</strong>. For an unusual background, pick <strong class="text-white font-semibold">White / Light</strong> or click it with the <strong class="text-white font-semibold">Eyedropper</strong>.</li><li>Click a sprite and check the preview in the <strong class="text-white font-semibold">Sprite Inspector</strong>. Switch the preview background between checkerboard, white, dark and red to spot any fringe.</li><li>If some background is left around the sprites, raise <strong class="text-white font-semibold">Sensitivity</strong> a little. If parts of the sprites disappear, lower it.</li><li>Export. Every PNG is cut along the sprite's own outline, so it's transparent around the sprite.</li></ol>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Why not a one-click AI background remover?</h2>
+          <p class="text-slate-300 leading-relaxed">Background removers built for photos are usually made to find one main subject and soften its edges. A pixel-art sheet has dozens of subjects and edges that should stay sharp, so you tend to get blurry outlines, missing small sprites, and one image back instead of 70. A tool that works on exact pixels is a better fit.</p>
+        </section>
+      </div>
+
+      <div class="mt-10 p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-white">Try it on your own sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Free and open source. Runs in your browser, nothing is uploaded.</p>
+        </div>
+        <a href="../index.html#appWorkspace" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Open SpriteVault
+        </a>
+      </div>
+    </article>
+
+    <aside class="pt-8 border-t border-slate-800 space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">More guides</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./split-irregular-sprite-sheets.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">How to Split a Sprite Sheet That Isn&#x27;t on a Grid</a></li>
+        <li><a href="./ai-sprite-sheet-to-unity-godot.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot</a></li>
+        <li><a href="./zero-upload-browser-sprite-slicer.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">Slice Sprite Sheets Without Uploading Your Art</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-6 pb-10 text-xs text-slate-500">
+    SpriteVault · Free, open-source sprite sheet slicer (MIT) · Made by <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · <a href="https://github.com/waterdolphinkiller/spritevault" target="_blank" rel="noopener" class="hover:text-slate-300 underline underline-offset-2">GitHub</a>
+  </footer>
+</body>
+</html>

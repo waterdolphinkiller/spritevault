@@ -1,0 +1,232 @@
+/* SpriteVault — Swiss Archival Alabaster × Obsidian Darkroom Design System */
+:root {
+  --paper: #F6F3EC;
+  --paper-alt: #EDE8DC;
+  --paper-card: #FAF8F3;
+  --ink: #141311;
+  --ink-muted: #5A564E;
+  --ink-subtle: #8A8479;
+  --hairline: rgba(20, 19, 17, 0.11);
+  --hairline-strong: rgba(20, 19, 17, 0.22);
+  --vermilion: #C83E2B;
+  --vermilion-hover: #AE3221;
+  --jade: #1F5C4A;
+  --obsidian: #131210;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Subtle architectural paper grid for Hero */
+.bg-archival-grid {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(20, 19, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 19, 17, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Checkerboards for transparent sprite inspection */
+.bg-checker {
+  background-image:
+    linear-gradient(45deg, #211F1C 25%, transparent 25%),
+    linear-gradient(-45deg, #211F1C 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #211F1C 75%),
+    linear-gradient(-45deg, transparent 75%, #211F1C 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-color: #141311;
+}
+
+.bg-checker-light {
+  background-image:
+    linear-gradient(45deg, #E3DDD0 25%, transparent 25%),
+    linear-gradient(-45deg, #E3DDD0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #E3DDD0 75%),
+    linear-gradient(-45deg, transparent 75%, #E3DDD0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-color: #F6F3EC;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Silk-smooth editorial motion */
+.silk-btn {
+  transition: transform 0.32s var(--ease-silk), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.32s var(--ease-silk), color 0.25s ease;
+}
+.silk-btn:hover {
+  transform: translateY(-1.5px);
+}
+.silk-btn:active {
+  transform: translateY(0);
+}
+
+.silk-card {
+  transition: transform 0.4s var(--ease-silk), border-color 0.3s ease, box-shadow 0.4s var(--ease-silk);
+}
+.silk-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 19, 17, 0.28);
+  box-shadow: 0 18px 40px -24px rgba(20, 19, 17, 0.22);
+}
+
+/* Reveal on scroll */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.72s var(--ease-silk), transform 0.72s var(--ease-silk);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero interactive mode pill */
+.hero-mode-pill {
+  transition: all 0.28s var(--ease-silk);
+}
+.hero-mode-pill.is-active {
+  background-color: #141311;
+  color: #FAF8F3;
+  border-color: #141311;
+}
+
+/* Studio darkroom scrollbars (zero native gray scrollbars) */
+#appWorkspace ::-webkit-scrollbar,
+#modalQuickSearch ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+#appWorkspace ::-webkit-scrollbar-track,
+#modalQuickSearch ::-webkit-scrollbar-track {
+  background: #141311;
+}
+#appWorkspace ::-webkit-scrollbar-thumb,
+#modalQuickSearch ::-webkit-scrollbar-thumb {
+  background: #33302B;
+  border-radius: 3px;
+}
+#appWorkspace ::-webkit-scrollbar-thumb:hover,
+#modalQuickSearch ::-webkit-scrollbar-thumb:hover {
+  background: #4A453E;
+}
+
+/* Page-level warm archival scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EDE8DC;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5BEB0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9B9486;
+}
+
+/* Toast entrance */
+@keyframes slideInUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-toast {
+  animation: slideInUp 0.28s var(--ease-silk) forwards;
+}
+
+/* Details accordion marker clean-up */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-up { opacity: 1; transform: none; transition: none; }
+  .silk-btn, .silk-card { transition: none; }
+}
+
+/* === EXTREME ARCHIVAL MOTION & OPTICAL INSTRUMENT POLISH === */
+#scrollProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #C83E2B 0%, #E26A57 60%, #1F5C4A 100%);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+@keyframes maskRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.hero-reveal {
+  animation: maskRevealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-reveal-delay-1 { animation-delay: 0.08s; }
+.hero-reveal-delay-2 { animation-delay: 0.18s; }
+.hero-reveal-delay-3 { animation-delay: 0.28s; }
+.hero-reveal-delay-4 { animation-delay: 0.38s; }
+
+.instrument-frame {
+  position: relative;
+  background: linear-gradient(180deg, #FCFBF7 0%, #F5F1E7 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 32px 72px -34px rgba(20, 19, 17, 0.34),
+    0 4px 16px -6px rgba(20, 19, 17, 0.10);
+}
+
+.hero-mode-pill {
+  position: relative;
+  overflow: hidden;
+}
+.hero-mode-pill.is-active {
+  background-color: #141311;
+  color: #FAF8F3;
+  border-color: #141311;
+  box-shadow: 0 6px 16px -8px rgba(20, 19, 17, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal { animation: none; opacity: 1; transform: none; clip-path: none; }
+}

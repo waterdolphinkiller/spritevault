@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot | SpriteVault</title>
+  <meta name="description" content="Turn a sprite sheet from an AI image generator into clean transparent PNGs and a texture atlas your engine can load, with the exact code for Phaser and PixiJS.">
+  <meta name="author" content="waterdolphinkiller">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='14' y='14' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3Crect x='34' y='14' width='16' height='16' rx='2' fill='%23C83E2B'/%3E%3Crect x='14' y='34' width='16' height='16' rx='2' fill='%23C83E2B' opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SpriteVault">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html">
+  <meta property="og:title" content="AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot">
+  <meta property="og:description" content="Turn a sprite sheet from an AI image generator into clean transparent PNGs and a texture atlas your engine can load, with the exact code for Phaser and PixiJS.">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot">
+  <meta name="twitter:description" content="Turn a sprite sheet from an AI image generator into clean transparent PNGs and a texture atlas your engine can load, with the exact code for Phaser and PixiJS.">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html#article",
+        "headline": "AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot",
+        "description": "Turn a sprite sheet from an AI image generator into clean transparent PNGs and a texture atlas your engine can load, with the exact code for Phaser and PixiJS.",
+        "image": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "author": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "mainEntityOfPage": "https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html",
+        "isPartOf": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#website"
+        },
+        "about": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#app"
+        },
+        "wordCount": 600
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SpriteVault",
+            "item": "https://waterdolphinkiller.github.io/spritevault/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://waterdolphinkiller.github.io/spritevault/#guides-heading"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot",
+            "item": "https://waterdolphinkiller.github.io/spritevault/guides/ai-sprite-sheet-to-unity-godot.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen antialiased">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="../index.html" class="font-bold text-white tracking-tight flex items-center space-x-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500"></span>
+        <span>SpriteVault</span>
+      </a>
+      <a href="../index.html#appWorkspace" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm transition">
+        Open the slicer →
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-12 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center space-x-2">
+      <a href="../index.html" class="hover:text-slate-300">SpriteVault</a>
+      <span>/</span>
+      <a href="../index.html#guides-heading" class="hover:text-slate-300">Guides</a>
+      <span>/</span>
+      <span class="text-slate-400">Game engines</span>
+    </nav>
+
+    <article class="space-y-9">
+      <header class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-rose-400">Guide · Game engines</div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot</h1>
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed">AI image generators are great at drawing a whole cast in one go. They&#x27;re bad at handing it over in a form your game can use: one big image, sprites of every size, and a background that&#x27;s almost, but not quite, a single color. Here&#x27;s how to get from that image to sprites in your engine.</p>
+        <p class="text-xs text-slate-500">By <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · Updated <time datetime="2026-12-02">December 2, 2026</time> · 3 min read</p>
+      </header>
+
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Short answer</p>
+        <p class="text-slate-200 leading-relaxed">Slice the sheet in <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a>. Then either export a ZIP of separate PNGs, which works in every engine, or download a packed atlas.png plus JSON, which Phaser and PixiJS load directly.</p>
+      </div>
+
+      <div class="space-y-9 text-sm sm:text-base">
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">What makes AI-generated sheets hard to slice</h2>
+          <ul class="list-disc pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li><strong class="text-white font-semibold">Uneven sizes and spacing.</strong> Nothing sits on a grid, so grid slicers cut sprites in half.</li><li><strong class="text-white font-semibold">Backgrounds that aren't one color.</strong> Off-white, a faint gradient, or black with JPEG noise. A simple color pick leaves a ragged patch of background around each sprite.</li><li><strong class="text-white font-semibold">Soft edges.</strong> Anti-aliased outlines leave a light fringe when you put the sprite on a dark game background.</li><li><strong class="text-white font-semibold">Things that touch.</strong> A tail overlapping a neighbor, a hat brim touching the next character.</li></ul>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Step 1: Slice and clean the sheet</h2>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li>Drop the image into <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a>. Auto Detect finds the background, and <strong class="text-white font-semibold">Follow Gradient / Noisy Backgrounds</strong> (on by default) follows uneven ones.</li><li>Keep <strong class="text-white font-semibold">Clean Anti-Aliased Edges</strong> on (the default). Blended edge pixels become partly transparent with the background tint removed, so there's no light halo. On black backgrounds, dark outlines stay fully opaque.</li><li>Split anything that's merged with <strong class="text-white font-semibold">Smart Split</strong> or the <strong class="text-white font-semibold">Curve Knife</strong> (<code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">C</code>).</li><li>In <strong class="text-white font-semibold">Batch Export</strong>, click <strong class="text-white font-semibold">Exclude Noise (&lt;20px)</strong> to drop stray specks, then use <strong class="text-white font-semibold">Batch Rename</strong> with a pattern like <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">enemy_{index}</code> so your files have names you can use in code.</li></ol>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Step 2: Choose an export</h2>
+          <div class="overflow-x-auto rounded-xl border border-slate-800"><table class="w-full text-left text-xs sm:text-sm text-slate-300"><thead class="bg-slate-900 border-b border-slate-800"><tr><th scope="col" class="py-3 px-4 font-semibold text-white">Export</th><th scope="col" class="py-3 px-4 font-semibold text-white">What you get</th><th scope="col" class="py-3 px-4 font-semibold text-white">Best for</th></tr></thead><tbody class="divide-y divide-slate-800"><tr><td class="py-3 px-4 align-top"><strong class="text-white font-semibold">Export ZIP</strong></td><td class="py-3 px-4 align-top">One transparent PNG per sprite, in category folders, plus <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">metadata.json</code> and a <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">catalog.html</code> preview page</td><td class="py-3 px-4 align-top">Unity, Godot, GameMaker, any engine</td></tr><tr><td class="py-3 px-4 align-top"><strong class="text-white font-semibold">Download Atlas (PNG + JSON)</strong></td><td class="py-3 px-4 align-top">A ZIP with <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">atlas.png</code> and <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">atlas.json</code> in TexturePacker's JSON (Hash) format. Very large sets are split into numbered PNG + JSON pairs instead of failing.</td><td class="py-3 px-4 align-top">Phaser, PixiJS, web games</td></tr><tr><td class="py-3 px-4 align-top"><strong class="text-white font-semibold">Export CSV Manifest</strong></td><td class="py-3 px-4 align-top">One row per sprite: name, category, tags, position and size</td><td class="py-3 px-4 align-top">Tracking a big asset pack</td></tr></tbody></table></div>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Load the atlas in Phaser 3</h2>
+          <p class="text-slate-300 leading-relaxed">Put <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">atlas.png</code> and <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">atlas.json</code> in your assets folder. Each frame is named after the sprite, plus <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">.png</code>.</p>
+          <pre class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs sm:text-sm leading-relaxed"><code class="text-slate-200">// in preload()
+this.load.atlas(&#x27;animals&#x27;, &#x27;assets/atlas.png&#x27;, &#x27;assets/atlas.json&#x27;);
+
+// in create()
+this.add.image(400, 300, &#x27;animals&#x27;, &#x27;fox.png&#x27;);</code></pre>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Load the atlas in PixiJS (v8)</h2>
+          <pre class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs sm:text-sm leading-relaxed"><code class="text-slate-200">import { Assets, Sprite } from &#x27;pixi.js&#x27;;
+
+const sheet = await Assets.load(&#x27;assets/atlas.json&#x27;);
+const fox = new Sprite(sheet.textures[&#x27;fox.png&#x27;]);
+app.stage.addChild(fox);</code></pre>
+          <p class="text-slate-300 leading-relaxed">The JSON points to its image through <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">meta.image</code>, so keep both files in the same folder.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Unity</h2>
+          <p class="text-slate-300 leading-relaxed">Unity doesn't read TexturePacker JSON by itself, so use the ZIP export:</p>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li>Unzip it into your project's <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">Assets</code> folder.</li><li>Select the PNGs. In a 2D project they import as sprites already; otherwise set <strong class="text-white font-semibold">Texture Type</strong> to <strong class="text-white font-semibold">Sprite (2D and UI)</strong>.</li><li>For pixel art, set <strong class="text-white font-semibold">Filter Mode</strong> to <strong class="text-white font-semibold">Point (no filter)</strong> and <strong class="text-white font-semibold">Compression</strong> to <strong class="text-white font-semibold">None</strong> so edges stay sharp.</li></ol>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Godot 4</h2>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li>Drag the unzipped folder into the <strong class="text-white font-semibold">FileSystem</strong> dock. Each PNG becomes a texture you can use on a <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">Sprite2D</code>.</li><li>For pixel art, open <strong class="text-white font-semibold">Project Settings → Rendering → Textures</strong> and set <strong class="text-white font-semibold">Default Texture Filter</strong> (under Canvas Textures) to <strong class="text-white font-semibold">Nearest</strong>.</li></ol>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">A note on animation frames</h2>
+          <p class="text-slate-300 leading-relaxed">If the AI sheet is an animation, like a walk cycle, automatic slicing crops each frame tightly, so frames can come out in slightly different sizes and wobble when played. For animations, put the frames on a fixed grid and slice them with a grid tool, or line them up in your engine.</p>
+        </section>
+      </div>
+
+      <div class="mt-10 p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-white">Try it on your own sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Free and open source. Runs in your browser, nothing is uploaded.</p>
+        </div>
+        <a href="../index.html#appWorkspace" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Open SpriteVault
+        </a>
+      </div>
+    </article>
+
+    <aside class="pt-8 border-t border-slate-800 space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">More guides</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./split-irregular-sprite-sheets.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">How to Split a Sprite Sheet That Isn&#x27;t on a Grid</a></li>
+        <li><a href="./remove-white-background-pixel-art.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">Remove a White or Black Background from Pixel Art Without Halos</a></li>
+        <li><a href="./zero-upload-browser-sprite-slicer.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">Slice Sprite Sheets Without Uploading Your Art</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-6 pb-10 text-xs text-slate-500">
+    SpriteVault · Free, open-source sprite sheet slicer (MIT) · Made by <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · <a href="https://github.com/waterdolphinkiller/spritevault" target="_blank" rel="noopener" class="hover:text-slate-300 underline underline-offset-2">GitHub</a>
+  </footer>
+</body>
+</html>

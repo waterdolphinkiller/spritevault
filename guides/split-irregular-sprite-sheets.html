@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Split a Sprite Sheet That Isn&#x27;t on a Grid | SpriteVault</title>
+  <meta name="description" content="Grid slicers chop up sprite sheets where every sprite is a different size. Here&#x27;s how to split an irregular sheet into separate PNGs automatically, free and in your browser.">
+  <meta name="author" content="waterdolphinkiller">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='14' y='14' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3Crect x='34' y='14' width='16' height='16' rx='2' fill='%23C83E2B'/%3E%3Crect x='14' y='34' width='16' height='16' rx='2' fill='%23C83E2B' opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23F6F3EC'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SpriteVault">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html">
+  <meta property="og:title" content="How to Split a Sprite Sheet That Isn&#x27;t on a Grid">
+  <meta property="og:description" content="Grid slicers chop up sprite sheets where every sprite is a different size. Here&#x27;s how to split an irregular sheet into separate PNGs automatically, free and in your browser.">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Split a Sprite Sheet That Isn&#x27;t on a Grid">
+  <meta name="twitter:description" content="Grid slicers chop up sprite sheets where every sprite is a different size. Here&#x27;s how to split an irregular sheet into separate PNGs automatically, free and in your browser.">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html#article",
+        "headline": "How to Split a Sprite Sheet That Isn't on a Grid",
+        "description": "Grid slicers chop up sprite sheets where every sprite is a different size. Here's how to split an irregular sheet into separate PNGs automatically, free and in your browser.",
+        "image": "https://waterdolphinkiller.github.io/spritevault/docs/media/og-image.png",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "author": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "mainEntityOfPage": "https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html",
+        "isPartOf": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#website"
+        },
+        "about": {
+          "@id": "https://waterdolphinkiller.github.io/spritevault/#app"
+        },
+        "wordCount": 744
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SpriteVault",
+            "item": "https://waterdolphinkiller.github.io/spritevault/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://waterdolphinkiller.github.io/spritevault/#guides-heading"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to Split a Sprite Sheet That Isn't on a Grid",
+            "item": "https://waterdolphinkiller.github.io/spritevault/guides/split-irregular-sprite-sheets.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen antialiased">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="../index.html" class="font-bold text-white tracking-tight flex items-center space-x-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500"></span>
+        <span>SpriteVault</span>
+      </a>
+      <a href="../index.html#appWorkspace" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm transition">
+        Open the slicer →
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-12 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center space-x-2">
+      <a href="../index.html" class="hover:text-slate-300">SpriteVault</a>
+      <span>/</span>
+      <a href="../index.html#guides-heading" class="hover:text-slate-300">Guides</a>
+      <span>/</span>
+      <span class="text-slate-400">Slicing</span>
+    </nav>
+
+    <article class="space-y-9">
+      <header class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-rose-400">Guide · Slicing</div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">How to Split a Sprite Sheet That Isn&#x27;t on a Grid</h1>
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed">You have one image with dozens of sprites of every size: a tall tree, a tiny coin, a knight whose sword sticks out past everyone else. No grid fits it. Here&#x27;s how to get each sprite out as its own clean PNG in about a minute, and what to do when the automatic result isn&#x27;t perfect.</p>
+        <p class="text-xs text-slate-500">By <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · Updated <time datetime="2026-12-02">December 2, 2026</time> · 3 min read</p>
+      </header>
+
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Short answer</p>
+        <p class="text-slate-200 leading-relaxed">Use a slicer that finds sprites by their pixels, not by grid cells. In <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a>: drop the sheet in, let Auto Detect find the background, fix any merged sprites with Smart Split or the Curve Knife, then click Export ZIP. Each sprite downloads as its own transparent PNG.</p>
+      </div>
+
+      <div class="space-y-9 text-sm sm:text-base">
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Why a grid slicer fails on irregular sheets</h2>
+          <p class="text-slate-300 leading-relaxed">A grid slicer assumes every sprite sits in a cell of the same size, like 32×32 or 64×64 pixels. That's true for animation strips exported from Aseprite. It isn't true for prop sheets, sticker sheets, character line-ups, or anything that came out of an AI image generator.</p>
+          <p class="text-slate-300 leading-relaxed">Pick a cell size that fits the big sprites and the small ones end up sharing a cell. Pick a small one and the big sprites get cut into pieces. Either way, you're back to fixing things by hand.</p>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">How automatic slicing works</h2>
+          <p class="text-slate-300 leading-relaxed">SpriteVault first decides which pixels are background: transparent pixels, or the color it finds around the edges of the sheet. Every group of connected non-background pixels becomes one sprite, with a box that fits its outline exactly.</p>
+          <ul class="list-disc pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li><strong class="text-white font-semibold">Each sprite gets its own mask.</strong> When two sprites sit close together, neither crop includes a corner of the other.</li><li><strong class="text-white font-semibold">Loose details stay attached.</strong> Sparkles, dots and other small detached bits join the sprite they're closest to, measured in pixels. A detached shape at least three times the typical sprite size on the sheet stays its own sprite.</li><li><strong class="text-white font-semibold">Tiny pixel art survives.</strong> The minimum size is picked from your sheet's typical sprite size, so 16×16 icons aren't thrown away as noise.</li><li><strong class="text-white font-semibold">Holes are handled.</strong> Background showing through a ring or between a character's legs becomes transparent; small enclosed spots like eyes stay part of the sprite.</li></ul>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Step by step</h2>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li>Open <a href="../index.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">SpriteVault</a>. Drop your sheet anywhere on the page, click <strong class="text-white font-semibold">Upload Images</strong>, or press <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">Ctrl+V</code> to paste it. PNG, JPG and WebP all work.</li><li>Leave <strong class="text-white font-semibold">Background Detection</strong> on <strong class="text-white font-semibold">Auto Detect</strong>. It checks the edges of the image and picks transparent, white, black or another solid color. If it guesses wrong, choose <strong class="text-white font-semibold">White / Light</strong> or click the background with the <strong class="text-white font-semibold">Eyedropper</strong>.</li><li>Look over the boxes on the canvas. If two sprites share one box, select it and click <strong class="text-white font-semibold">Smart Split</strong>, or press <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">C</code> and draw a line through the gap with the <strong class="text-white font-semibold">Curve Knife</strong>.</li><li>If one sprite came out in pieces, select the pieces with <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">Shift</code>+click and press <code class="font-mono text-[0.9em] text-rose-200 bg-slate-800/80 px-1 py-0.5 rounded">M</code> to merge them. You can also drag a box's edges; the sprite is re-cut from the new area.</li><li>Open <strong class="text-white font-semibold">Batch Export</strong>, uncheck anything you don't want, and click <strong class="text-white font-semibold">Export ZIP</strong>. Every sprite downloads as its own transparent PNG, sorted into category folders.</li></ol>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Fixing the tricky cases</h2>
+          <ul class="list-disc pl-6 space-y-2.5 text-slate-300 leading-relaxed marker:text-rose-400"><li><strong class="text-white font-semibold">Two sprites merged into one box.</strong> Try Smart Split first. If they touch along a wide edge, draw the cut yourself with the Curve Knife. One stroke can cross several sprites, and each side becomes its own sprite.</li><li><strong class="text-white font-semibold">Lanterns, tassels or signs hanging on thin strings.</strong> Smart Split cuts the strings and keeps each piece whole. To do it for the whole sheet, set <strong class="text-white font-semibold">Smart Bridge Decouple</strong> to <strong class="text-white font-semibold">Decouple Thin Bridges</strong>. It's off by default, because bikes and headphones are also held together by thin parts.</li><li><strong class="text-white font-semibold">A sparkly effect split into dozens of dots.</strong> Keep <strong class="text-white font-semibold">Merge Satellite Details</strong> on (the default), or raise <strong class="text-white font-semibold">Merge Distance</strong> by a pixel or two.</li><li><strong class="text-white font-semibold">Neighbors merging because they're one pixel apart.</strong> Lower <strong class="text-white font-semibold">Merge Distance</strong> to 0. Diagonal one-pixel lines still stay in one piece at 0.</li><li><strong class="text-white font-semibold">Specks of noise showing up as sprites.</strong> In Batch Export, click <strong class="text-white font-semibold">Exclude Noise (&lt;20px)</strong>.</li></ul>
+        </section>
+        <section class="space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">When a grid slicer is still the right tool</h2>
+          <p class="text-slate-300 leading-relaxed">If your sheet is a true grid of animation frames, where every frame is the same size and the empty space around the character keeps it aligned, use a grid slicer or your engine's grid mode. Automatic slicing gives every sprite a tight box, so the frames of a walk cycle would come out in slightly different sizes and wobble when played. SpriteVault is built for the other case: sheets where every sprite is different.</p>
+        </section>
+      </div>
+
+      <div class="mt-10 p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-white">Try it on your own sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Free and open source. Runs in your browser, nothing is uploaded.</p>
+        </div>
+        <a href="../index.html#appWorkspace" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Open SpriteVault
+        </a>
+      </div>
+    </article>
+
+    <aside class="pt-8 border-t border-slate-800 space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">More guides</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./ai-sprite-sheet-to-unity-godot.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">AI Sprite Sheet to Game-Ready Sprites: Phaser, PixiJS, Unity and Godot</a></li>
+        <li><a href="./remove-white-background-pixel-art.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">Remove a White or Black Background from Pixel Art Without Halos</a></li>
+        <li><a href="./zero-upload-browser-sprite-slicer.html" class="text-rose-400 hover:text-rose-300 underline underline-offset-4">Slice Sprite Sheets Without Uploading Your Art</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-6 pb-10 text-xs text-slate-500">
+    SpriteVault · Free, open-source sprite sheet slicer (MIT) · Made by <a href="https://github.com/waterdolphinkiller" rel="author noopener" target="_blank" class="hover:text-slate-300 underline underline-offset-2">waterdolphinkiller</a> · <a href="https://github.com/waterdolphinkiller/spritevault" target="_blank" rel="noopener" class="hover:text-slate-300 underline underline-offset-2">GitHub</a>
+  </footer>
+</body>
+</html>
